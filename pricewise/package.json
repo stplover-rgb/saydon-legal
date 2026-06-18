@@ -1,0 +1,14 @@
+{
+  "name": "pricewise",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "적당가 — 쇼핑/중고 가격이 적당한지 알려주는 구매 조언 웹앱 (MVP)",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
