@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F172A" />
+  <title>적당가 — 살까말까 가격 조언</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <h1>적당가</h1>
+      <p class="tagline">살까 말까? 시세를 보고 알려드려요.</p>
+      <span id="mode" class="mode-badge" hidden></span>
+    </header>
+
+    <form id="form" class="card">
+      <label class="field">
+        <span>상품명 / 모델명</span>
+        <input id="query" name="query" type="text" placeholder="예) 에어팟 프로 2세대" autocomplete="off" required />
+      </label>
+
+      <label class="field">
+        <span>이 가격, 어때요?</span>
+        <div class="price-input">
+          <input id="price" name="price" type="number" inputmode="numeric" placeholder="89000" min="1" required />
+          <span class="unit">원</span>
+        </div>
+      </label>
+
+      <div class="field">
+        <span>상품 상태</span>
+        <div class="seg">
+          <input type="radio" name="condition" id="c-new" value="new" checked />
+          <label for="c-new">새 상품</label>
+          <input type="radio" name="condition" id="c-used" value="used" />
+          <label for="c-used">중고</label>
+        </div>
+      </div>
+
+      <button id="submit" type="submit">시세로 판단하기</button>
+    </form>
+
+    <section id="result" class="card result" hidden></section>
+
+    <p class="disclaimer">
+      시세는 공개 쇼핑 검색 데이터 표본 기준이며, 실제 가치·거래 적정성을 보장하지 않습니다.
+      참고용으로만 활용하세요.
+    </p>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
