@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-
 <title>족구 팀 짜기</title>
 <style>
   :root {
@@ -13,18 +12,18 @@
     --surface-2: #EBF1ED;
     --court: #115E3B;
     --court-dark: #0B442A;
-    --court-line: rgba(255, 255, 255, 0.28);
     --text: #111D16;
     --text-muted: #526358;
     --border: #D5E0D9;
     --accent: #D97706;
     --accent-soft: #FEF3C7;
     --accent-text: #92400E;
-    --team-a: #0F766E;
-    --team-b: #B45309;
-    --team-c: #1D4ED8;
-    --team-d: #7E22CE;
-    --danger: #DC2626;
+    --team-0: #0F766E;
+    --team-1: #B45309;
+    --team-2: #1D4ED8;
+    --team-3: #7E22CE;
+    --team-4: #BE123C;
+    --team-5: #0369A1;
     --shadow: 0 2px 10px rgba(17, 29, 22, 0.06);
     --radius: 14px;
   }
@@ -36,18 +35,18 @@
       --surface-2: #1B2D23;
       --court: #0F4F32;
       --court-dark: #093520;
-      --court-line: rgba(255, 255, 255, 0.2);
       --text: #ECF4EF;
       --text-muted: #96ACA0;
       --border: #253B2E;
       --accent: #F59E0B;
       --accent-soft: rgba(245, 158, 11, 0.16);
       --accent-text: #FCD34D;
-      --team-a: #14B8A6;
-      --team-b: #F59E0B;
-      --team-c: #60A5FA;
-      --team-d: #C084FC;
-      --danger: #F87171;
+      --team-0: #14B8A6;
+      --team-1: #F59E0B;
+      --team-2: #60A5FA;
+      --team-3: #C084FC;
+      --team-4: #FB7185;
+      --team-5: #38BDF8;
       --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
     }
   }
@@ -61,18 +60,17 @@
     font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     line-height: 1.45;
   }
-
   body {
-    padding-bottom: calc(28px + env(safe-area-inset-bottom));
+    padding-bottom: calc(32px + env(safe-area-inset-bottom));
   }
 
   .wrap {
-    max-width: 980px;
+    max-width: 1020px;
     margin: 0 auto;
-    padding: 14px 14px 24px;
+    padding: 14px 14px 28px;
   }
 
-  /* Court Hero Banner */
+  /* Hero */
   .hero {
     position: relative;
     overflow: hidden;
@@ -80,7 +78,7 @@
     color: #FFFFFF;
     border-radius: 18px;
     padding: 18px 18px 16px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     box-shadow: var(--shadow);
   }
   .hero-court-svg {
@@ -103,15 +101,11 @@
   .hero-title {
     font-family: 'Do Hyeon', 'Pretendard', sans-serif;
     font-size: 24px;
-    letter-spacing: 0.3px;
     margin: 0;
-    display: flex;
-    align-items: center;
-    gap: 8px;
   }
   .hero-badge {
-    background: rgba(255,255,255,0.16);
-    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.3);
     padding: 4px 10px;
     border-radius: 999px;
     font-size: 12px;
@@ -122,7 +116,7 @@
   .hero-meta {
     margin-top: 8px;
     font-size: 13px;
-    color: rgba(255,255,255,0.88);
+    color: rgba(255,255,255,0.9);
     display: flex;
     flex-wrap: wrap;
     gap: 6px 14px;
@@ -130,7 +124,24 @@
     z-index: 1;
   }
 
-  /* Navigation Tabs */
+  /* Shared Link Notice */
+  .shared-banner {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    border: 1px solid rgba(217, 119, 6, 0.35);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .shared-banner.show { display: flex; }
+
+  /* Tabs */
   .nav-tabs {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -138,7 +149,7 @@
     background: var(--surface-2);
     padding: 4px;
     border-radius: 12px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
   .nav-tab {
     border: none;
@@ -150,18 +161,15 @@
     padding: 9px 6px;
     border-radius: 9px;
     cursor: pointer;
-    transition: all 0.15s ease;
   }
   .nav-tab.active {
     background: var(--surface);
     color: var(--text);
     box-shadow: 0 1px 4px rgba(0,0,0,0.08);
   }
-
   .tab-panel { display: none; }
   .tab-panel.active { display: block; }
 
-  /* Controls Bar */
   .card {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -178,7 +186,12 @@
     align-items: center;
     justify-content: space-between;
   }
-
+  .control-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
   .seg-group {
     display: inline-flex;
     background: var(--surface-2);
@@ -205,25 +218,24 @@
 
   .action-row {
     display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 8px;
-    margin-top: 10px;
+    grid-template-columns: 1fr auto auto;
+    gap: 6px;
+    margin-top: 12px;
   }
   .btn-primary {
     border: none;
     background: var(--court);
     color: #FFFFFF;
     font-family: inherit;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 800;
-    padding: 12px 16px;
+    padding: 11px 14px;
     border-radius: 12px;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    transition: transform 0.1s ease, opacity 0.15s ease;
+    gap: 5px;
   }
   .btn-primary:active { transform: scale(0.98); }
 
@@ -232,15 +244,15 @@
     background: var(--surface);
     color: var(--text);
     font-family: inherit;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
-    padding: 10px 13px;
+    padding: 10px 11px;
     border-radius: 12px;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 5px;
+    gap: 4px;
     white-space: nowrap;
   }
   .btn-secondary:active { transform: scale(0.98); }
@@ -248,7 +260,7 @@
   .swap-hint {
     font-size: 12px;
     color: var(--text-muted);
-    margin: 8px 0 0;
+    margin: 9px 0 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -259,10 +271,36 @@
     background: var(--accent-soft);
     padding: 7px 10px;
     border-radius: 8px;
-    font-weight: 600;
+    font-weight: 700;
   }
 
-  /* Team Grid */
+  /* Share Box */
+  .share-box {
+    display: none;
+    margin-top: 10px;
+    padding: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .share-box.show { display: block; }
+  .share-pre {
+    margin: 6px 0 0;
+    padding: 9px 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    white-space: pre-wrap;
+    word-break: break-all;
+    user-select: all;
+    -webkit-user-select: all;
+    max-height: 150px;
+    overflow-y: auto;
+  }
+
+  /* Teams Grid */
   .teams-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -290,10 +328,12 @@
     font-weight: 800;
     font-size: 15px;
   }
-  .team-head[data-idx="0"] { background: var(--team-a); }
-  .team-head[data-idx="1"] { background: var(--team-b); }
-  .team-head[data-idx="2"] { background: var(--team-c); }
-  .team-head[data-idx="3"] { background: var(--team-d); }
+  .team-head[data-idx="0"] { background: var(--team-0); }
+  .team-head[data-idx="1"] { background: var(--team-1); }
+  .team-head[data-idx="2"] { background: var(--team-2); }
+  .team-head[data-idx="3"] { background: var(--team-3); }
+  .team-head[data-idx="4"] { background: var(--team-4); }
+  .team-head[data-idx="5"] { background: var(--team-5); }
 
   .team-count {
     font-family: 'JetBrains Mono', monospace;
@@ -303,45 +343,90 @@
     border-radius: 999px;
   }
 
-  .team-members {
+  .team-slots {
     padding: 8px;
     display: flex;
     flex-direction: column;
     gap: 6px;
   }
-  .member-chip {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 9px 11px;
-    border-radius: 10px;
-    background: var(--surface-2);
-    border: 2px solid transparent;
-    cursor: pointer;
-    user-select: none;
-    transition: all 0.12s ease;
-  }
-  .member-chip.selected {
-    border-color: var(--accent);
-    background: var(--accent-soft);
-  }
-  .member-left {
+
+  .slot-row {
     display: flex;
     align-items: center;
     gap: 8px;
-    min-width: 0;
+    padding: 7px 9px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 2px solid transparent;
+    transition: border-color 0.12s ease, background 0.12s ease;
+    user-select: none;
   }
-  .member-num {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
+  .slot-row.empty {
+    background: transparent;
+    border: 2px dashed var(--border);
     color: var(--text-muted);
-    width: 18px;
   }
-  .member-name {
+  .slot-row.selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .slot-row.drag-over {
+    border-color: var(--court);
+    background: rgba(17, 94, 59, 0.14);
+  }
+  .slot-row.dragging-source {
+    opacity: 0.35;
+  }
+
+  .drag-handle {
+    touch-action: none;
+    cursor: grab;
+    color: var(--text-muted);
+    font-size: 16px;
+    line-height: 1;
+    padding: 4px 5px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+  .drag-handle:active { cursor: grabbing; }
+
+  .pos-pill {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 7px;
+    border-radius: 7px;
+    min-width: 50px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .pos-atk { background: #FEE2E2; color: #991B1B; }
+  .pos-tos { background: #DBEAFE; color: #1E40AF; }
+  .pos-def { background: #DCFCE7; color: #166534; }
+  .pos-sub { background: #F3E8FF; color: #6B21A8; }
+
+  @media (prefers-color-scheme: dark) {
+    .pos-atk { background: rgba(239,68,68,0.22); color: #FCA5A5; }
+    .pos-tos { background: rgba(59,130,246,0.22); color: #93C5FD; }
+    .pos-def { background: rgba(34,197,94,0.22); color: #86EFAC; }
+    .pos-sub { background: rgba(168,85,247,0.22); color: #D8B4FE; }
+  }
+
+  .slot-player {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+    min-width: 0;
+    cursor: pointer;
+  }
+  .slot-name {
     font-size: 14px;
     font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 5px;
   }
-  .member-me {
+  .badge-me {
     font-size: 10px;
     font-weight: 800;
     background: var(--court);
@@ -349,38 +434,31 @@
     padding: 1px 6px;
     border-radius: 999px;
   }
-  .tag-badge {
-    font-size: 11px;
-    font-weight: 700;
-    padding: 2px 7px;
+  .badge-new {
+    font-size: 10px;
+    font-weight: 800;
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    padding: 1px 6px;
     border-radius: 999px;
+  }
+
+  /* Drag Ghost */
+  .drag-ghost {
+    position: fixed;
+    z-index: 9999;
+    pointer-events: none;
     background: var(--surface);
-    color: var(--text-muted);
-    border: 1px solid var(--border);
-  }
-  .tag-badge.ace {
-    background: #FEE2E2;
-    color: #991B1B;
-    border-color: #FECACA;
-  }
-  .tag-badge.new {
-    background: #FEF3C7;
-    color: #92400E;
-    border-color: #FDE68A;
-  }
-  .tag-badge.setter {
-    background: #DBEAFE;
-    color: #1E40AF;
-    border-color: #BFDBFE;
+    border: 2px solid var(--accent);
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-size: 14px;
+    font-weight: 800;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.25);
+    transform: translate(-50%, -50%) scale(1.04);
   }
 
-  @media (prefers-color-scheme: dark) {
-    .tag-badge.ace { background: rgba(239,68,68,0.2); color: #FCA5A5; border-color: rgba(239,68,68,0.35); }
-    .tag-badge.new { background: rgba(245,158,11,0.2); color: #FCD34D; border-color: rgba(245,158,11,0.35); }
-    .tag-badge.setter { background: rgba(59,130,246,0.2); color: #93C5FD; border-color: rgba(59,130,246,0.35); }
-  }
-
-  /* Matches / Scoreboard */
+  /* Matches */
   .match-card {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -409,15 +487,8 @@
     align-items: center;
     gap: 6px;
   }
-  .match-team-name {
-    font-size: 14px;
-    font-weight: 800;
-  }
-  .score-box {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
+  .match-team-name { font-size: 14px; font-weight: 800; }
+  .score-box { display: flex; align-items: center; gap: 8px; }
   .score-btn {
     width: 32px;
     height: 32px;
@@ -428,9 +499,6 @@
     font-size: 16px;
     font-weight: 800;
     cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
   }
   .score-val {
     font-family: 'JetBrains Mono', monospace;
@@ -446,16 +514,14 @@
     color: var(--text-muted);
   }
 
-  /* Roster Management */
+  /* Roster */
   .roster-list {
     display: grid;
     grid-template-columns: 1fr;
     gap: 6px;
   }
   @media (min-width: 640px) {
-    .roster-list {
-      grid-template-columns: repeat(2, 1fr);
-    }
+    .roster-list { grid-template-columns: repeat(2, 1fr); }
   }
   .roster-item {
     display: flex;
@@ -465,11 +531,8 @@
     background: var(--surface-2);
     border-radius: 10px;
     gap: 8px;
-    opacity: 1;
   }
-  .roster-item.absent {
-    opacity: 0.48;
-  }
+  .roster-item.absent { opacity: 0.48; }
   .roster-left {
     display: flex;
     align-items: center;
@@ -497,11 +560,6 @@
     border-color: var(--text-muted);
     color: transparent;
   }
-  .roster-actions {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-  }
   .role-btn {
     border: 1px solid var(--border);
     background: var(--surface);
@@ -521,12 +579,7 @@
     cursor: pointer;
     padding: 2px 5px;
   }
-
-  .add-form {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 10px;
-  }
+  .add-form { display: flex; gap: 8px; margin-bottom: 10px; }
   .input {
     flex: 1;
     min-width: 0;
@@ -567,14 +620,11 @@
     opacity: 0;
     pointer-events: none;
     transition: all 0.2s ease;
-    z-index: 99;
+    z-index: 9999;
     box-shadow: 0 4px 16px rgba(0,0,0,0.25);
     white-space: nowrap;
   }
-  .toast.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
 </head>
 <body>
@@ -594,42 +644,57 @@
     <div class="hero-meta">
       <span>📍 5층 체육관</span>
       <span>🕖 목요일 19:30 ~ 22:00</span>
-      <span id="heroSplitInfo">4팀 (4·4·4·3)</span>
+      <span id="heroSplitInfo">4인 기준 · 4팀 (4·4·4·3)</span>
     </div>
   </header>
 
+  <div class="shared-banner" id="sharedBanner">
+    <span>🔗 카톡으로 공유된 팀 편성표를 보고 있어요. 자유롭게 수정 후 다시 링크를 공유할 수 있어요.</span>
+    <button class="role-btn" id="saveLocalBtn">내 기기 저장</button>
+  </div>
+
   <nav class="nav-tabs">
-    <button class="nav-tab active" data-tab="teams">팀 편성</button>
+    <button class="nav-tab active" data-tab="teams">팀·포지션</button>
     <button class="nav-tab" data-tab="matches">대진·점수판</button>
-    <button class="nav-tab" data-tab="roster">명단 관리 (<span id="rosterTabCount">15</span>)</button>
+    <button class="nav-tab" data-tab="roster">명단 (<span id="rosterTabCount">15</span>)</button>
   </nav>
 
   <!-- TAB 1: TEAMS -->
   <section class="tab-panel active" id="panel-teams">
     <div class="card">
       <div class="controls-row">
-        <div class="seg-group" id="teamCountGroup">
-          <button class="seg-btn" data-count="2">2팀</button>
-          <button class="seg-btn" data-count="3">3팀</button>
-          <button class="seg-btn active" data-count="4">4팀</button>
+        <div>
+          <div class="control-label">팀당 인원</div>
+          <div class="seg-group" id="teamSizeGroup">
+            <button class="seg-btn" data-size="3">3명</button>
+            <button class="seg-btn active" data-size="4">4명 (기본)</button>
+            <button class="seg-btn" data-size="5">5명</button>
+          </div>
         </div>
-        <div class="seg-group" id="modeGroup">
-          <button class="seg-btn active" data-mode="balance">밸런스</button>
-          <button class="seg-btn" data-mode="random">완전 랜덤</button>
+        <div>
+          <div class="control-label">배치 방식</div>
+          <div class="seg-group" id="modeGroup">
+            <button class="seg-btn active" data-mode="balance">밸런스</button>
+            <button class="seg-btn" data-mode="random">랜덤</button>
+          </div>
         </div>
       </div>
+
       <div class="action-row">
-        <button class="btn-primary" id="shuffleBtn">🎲 팀 다시 짜기</button>
-        <button class="btn-secondary" id="copyBtn">📋 카톡 공유용</button>
+        <button class="btn-primary" id="shuffleBtn">🎲 랜덤 팀 짜기</button>
+        <button class="btn-secondary" id="shareLinkBtn">🔗 링크 공유</button>
+        <button class="btn-secondary" id="copyTextBtn">📋 카톡 글</button>
       </div>
-      <div id="shareBoxWrap" style="display:none;margin-top:10px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-          <span style="font-size:12px;font-weight:700;color:var(--text-muted);">길게 눌러 전체 선택 후 복사하세요</span>
-          <button class="role-btn" onclick="document.getElementById('shareBoxWrap').style.display='none'">닫기</button>
+
+      <div class="share-box" id="shareBox">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:12px;font-weight:800;" id="shareBoxTitle">길게 눌러 복사하세요</span>
+          <button class="role-btn" onclick="document.getElementById('shareBox').classList.remove('show')">닫기</button>
         </div>
-        <pre id="shareText" style="margin:0;padding:10px 12px;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;font-family:inherit;font-size:13px;white-space:pre-wrap;user-select:all;-webkit-user-select:all;"></pre>
+        <pre class="share-pre" id="sharePre"></pre>
       </div>
-      <p class="swap-hint" id="swapHint">선수를 두 명 차례로 누르면 서로 자리를 바꿀 수 있어요.</p>
+
+      <p class="swap-hint" id="swapHint">⋮⋮ 손잡이를 드래그하거나 두 자리를 차례로 눌러 포지션을 바꿀 수 있어요.</p>
     </div>
 
     <div class="teams-grid" id="teamsGrid"></div>
@@ -640,7 +705,7 @@
     <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
       <div>
         <div style="font-weight:800;font-size:14px;">오늘 경기 대진표</div>
-        <div style="font-size:12px;color:var(--text-muted);">팀이 바뀌면 대진표도 자동으로 맞춰집니다.</div>
+        <div style="font-size:12px;color:var(--text-muted);">팀 구성이 바뀌면 대진표도 자동으로 맞춰집니다.</div>
       </div>
       <button class="btn-secondary" id="resetScoresBtn">점수 초기화</button>
     </div>
@@ -655,15 +720,15 @@
         <button class="btn-primary" id="addPlayerBtn" style="padding:10px 14px;font-size:13px;">추가</button>
       </div>
       <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">
-        이름을 누르면 오늘 출석/불참 전환 · 오른쪽 버튼으로 포지션(일반/에이스/세터/신규) 변경
+        이름을 누르면 출석/불참 전환 · 오른쪽 버튼으로 주 포지션(공격/토스/수비/신규) 지정
       </div>
       <div class="roster-list" id="rosterList"></div>
     </div>
 
     <div class="card">
-      <div style="font-weight:800;font-size:14px;">📋 카톡 명단 통째로 붙여넣기</div>
-      <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">다음 주에 카톡 공지 명단을 그대로 붙이면 번호를 읽어 명단을 새로 세팅해요.</div>
-      <textarea class="textarea" id="bulkInput" placeholder="1. 강은성&#10;2. 박동은&#10;..."></textarea>
+      <div style="font-weight:800;font-size:14px;">📋 카톡 인원 공지 붙여넣기</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">번호가 붙은 목록이나 한 줄씩 적힌 이름 명단을 붙여넣으면 한 번에 적용돼요.</div>
+      <textarea class="textarea" id="bulkInput" placeholder="강은성&#10;박동은&#10;장준호&#10;..."></textarea>
       <div style="display:flex;justify-content:flex-end;margin-top:8px;">
         <button class="btn-secondary" id="bulkApplyBtn">명단 적용하기</button>
       </div>
@@ -692,20 +757,77 @@ const DEFAULT_PLAYERS = [
   { id: 'p15', name: '이동관', present: true, role: 'normal' }
 ];
 
-const ROLE_ORDER = ['normal', 'ace', 'setter', 'new'];
-const ROLE_LABEL = { normal: '일반', ace: '에이스', setter: '세터', new: '신규' };
-const TEAM_NAMES = ['A팀', 'B팀', 'C팀', 'D팀'];
+const POSITIONS_BY_SIZE = {
+  3: [
+    { label: '공격', cls: 'pos-atk' },
+    { label: '토스', cls: 'pos-tos' },
+    { label: '수비', cls: 'pos-def' }
+  ],
+  4: [
+    { label: '공격', cls: 'pos-atk' },
+    { label: '토스', cls: 'pos-tos' },
+    { label: '좌수비', cls: 'pos-def' },
+    { label: '우수비', cls: 'pos-def' }
+  ],
+  5: [
+    { label: '공격', cls: 'pos-atk' },
+    { label: '토스', cls: 'pos-tos' },
+    { label: '좌수비', cls: 'pos-def' },
+    { label: '우수비', cls: 'pos-def' },
+    { label: '교대', cls: 'pos-sub' }
+  ]
+};
 
-const KEY_PLAYERS = 'jokgu_players';
-const KEY_TEAMS = 'jokgu_teams';
-const KEY_CONFIG = 'jokgu_config';
-const KEY_SCORES = 'jokgu_scores';
+const ROLE_ORDER = ['normal', 'atk', 'tos', 'def', 'new'];
+const ROLE_LABEL = { normal: '일반', atk: '공격', tos: '토스', def: '수비', new: '신규' };
+const TEAM_NAMES = ['A팀', 'B팀', 'C팀', 'D팀', 'E팀', 'F팀'];
+
+const KEY_PLAYERS = 'jokgu_v2_players';
+const KEY_TEAMS = 'jokgu_v2_teams';
+const KEY_CONFIG = 'jokgu_v2_config';
+const KEY_SCORES = 'jokgu_v2_scores';
 
 let players = loadJSON(KEY_PLAYERS, DEFAULT_PLAYERS);
-let config = loadJSON(KEY_CONFIG, { teamCount: 4, mode: 'balance' });
+let config = loadJSON(KEY_CONFIG, { teamSize: 4, mode: 'balance' });
 let teams = loadJSON(KEY_TEAMS, null);
 let scores = loadJSON(KEY_SCORES, {});
 let selectedSwap = null;
+let loadedFromHash = false;
+
+function encodeStateToHash() {
+  const payload = {
+    p: players.map(x => [x.id, x.name, x.present ? 1 : 0, x.role]),
+    c: [config.teamSize, config.mode],
+    t: teams
+  };
+  const json = JSON.stringify(payload);
+  const bytes = new TextEncoder().encode(json);
+  let bin = '';
+  bytes.forEach(b => bin += String.fromCharCode(b));
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function tryLoadFromHash() {
+  try {
+    const h = location.hash || '';
+    if (!h.startsWith('#s=')) return false;
+    let b64 = h.slice(3).replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4) b64 += '=';
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const json = new TextDecoder().decode(bytes);
+    const data = JSON.parse(json);
+    if (Array.isArray(data.p) && Array.isArray(data.t) && Array.isArray(data.c)) {
+      players = data.p.map(([id, name, present, role]) => ({ id, name, present: !!present, role: role || 'normal' }));
+      config = { teamSize: Number(data.c[0]) || 4, mode: data.c[1] || 'balance' };
+      teams = data.t;
+      loadedFromHash = true;
+      return true;
+    }
+  } catch {}
+  return false;
+}
 
 function loadJSON(key, fallback) {
   try {
@@ -718,9 +840,15 @@ function loadJSON(key, fallback) {
 }
 
 function saveKey(key, val) {
-  try {
-    localStorage.setItem(key, JSON.stringify(val));
-  } catch {}
+  if (loadedFromHash) return;
+  try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+}
+
+function persistAll() {
+  saveKey(KEY_PLAYERS, players);
+  saveKey(KEY_CONFIG, config);
+  saveKey(KEY_TEAMS, teams);
+  saveKey(KEY_SCORES, scores);
 }
 
 function showToast(msg) {
@@ -728,7 +856,7 @@ function showToast(msg) {
   el.textContent = msg;
   el.classList.add('show');
   clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => el.classList.remove('show'), 1800);
+  showToast._t = setTimeout(() => el.classList.remove('show'), 1900);
 }
 
 function shuffleArr(arr) {
@@ -740,28 +868,74 @@ function shuffleArr(arr) {
   return a;
 }
 
+function getTargetTeamCount(activeCount, teamSize) {
+  return Math.max(2, Math.min(6, Math.ceil(activeCount / teamSize)));
+}
+
 function generateTeams(shouldSave = true) {
   const active = players.filter(p => p.present);
-  const n = config.teamCount;
-  const result = Array.from({ length: n }, () => []);
+  const teamSize = config.teamSize;
+  const n = getTargetTeamCount(active.length, teamSize);
+
+  const result = Array.from({ length: n }, () => Array(teamSize).fill(null));
 
   if (config.mode === 'random') {
     const shuffled = shuffleArr(active);
-    shuffled.forEach((p, i) => result[i % n].push(p.id));
+    shuffled.forEach((p, idx) => {
+      const tIdx = idx % n;
+      const sIdx = Math.floor(idx / n);
+      if (sIdx < teamSize) result[tIdx][sIdx] = p.id;
+    });
   } else {
-    const aces = shuffleArr(active.filter(p => p.role === 'ace'));
-    const setters = shuffleArr(active.filter(p => p.role === 'setter'));
+    // Balance mode: try placing 'atk' in slot 0, 'tos' in slot 1, 'def' in slot 2/3, 'new' spread last
+    const atks = shuffleArr(active.filter(p => p.role === 'atk'));
+    const toss = shuffleArr(active.filter(p => p.role === 'tos'));
+    const defs = shuffleArr(active.filter(p => p.role === 'def'));
     const normals = shuffleArr(active.filter(p => p.role === 'normal'));
     const news = shuffleArr(active.filter(p => p.role === 'new'));
-    const ordered = [...aces, ...setters, ...normals, ...news];
 
-    // Snake draft so team sizes & roles stay balanced
-    ordered.forEach((p, idx) => {
-      const cycle = Math.floor(idx / n);
-      const pos = idx % n;
-      const teamIdx = cycle % 2 === 0 ? pos : (n - 1 - pos);
-      result[teamIdx].push(p.id);
-    });
+    const putInSlot = (list, preferredSlot) => {
+      list.forEach((p, i) => {
+        for (let step = 0; step < n; step++) {
+          const tIdx = (i + step) % n;
+          if (!result[tIdx][preferredSlot]) {
+            result[tIdx][preferredSlot] = p.id;
+            return;
+          }
+        }
+        normals.push(p);
+      });
+    };
+
+    putInSlot(atks, 0);
+    putInSlot(toss, 1);
+    if (teamSize >= 3) putInSlot(defs, 2);
+
+    const rest = [...normals, ...news];
+    // Fill remaining slots round-robin by team so sizes stay even
+    let cursor = 0;
+    const maxLen = Math.ceil(active.length / n);
+    for (let s = 0; s < teamSize && cursor < rest.length; s++) {
+      for (let t = 0; t < n && cursor < rest.length; t++) {
+        const filled = result[t].filter(Boolean).length;
+        if (filled >= maxLen && s >= maxLen - 1) continue;
+        if (!result[t][s]) {
+          result[t][s] = rest[cursor++].id;
+        }
+      }
+    }
+    // Any leftover
+    while (cursor < rest.length) {
+      let placed = false;
+      for (let t = 0; t < n && !placed; t++) {
+        const emptyIdx = result[t].indexOf(null);
+        if (emptyIdx !== -1) {
+          result[t][emptyIdx] = rest[cursor++].id;
+          placed = true;
+        }
+      }
+      if (!placed) break;
+    }
   }
 
   teams = result;
@@ -773,7 +947,8 @@ function generateTeams(shouldSave = true) {
   }
 }
 
-if (!teams || !Array.isArray(teams) || teams.length !== config.teamCount) {
+tryLoadFromHash();
+if (!teams || !Array.isArray(teams) || teams.length < 2) {
   generateTeams(false);
 }
 
@@ -786,8 +961,9 @@ function renderHero() {
   document.getElementById('heroCountBadge').textContent = `출석 ${activeCount}명`;
   document.getElementById('rosterTabCount').textContent = players.length;
 
-  const sizes = teams.map(t => t.length).join('·');
-  document.getElementById('heroSplitInfo').textContent = `${config.teamCount}팀 (${sizes})`;
+  const sizes = teams.map(t => t.filter(Boolean).length).join('·');
+  document.getElementById('heroSplitInfo').textContent = `${config.teamSize}인 기준 · ${teams.length}팀 (${sizes})`;
+  document.getElementById('sharedBanner').classList.toggle('show', loadedFromHash);
 }
 
 function renderTeams() {
@@ -796,54 +972,69 @@ function renderTeams() {
   const hint = document.getElementById('swapHint');
 
   if (selectedSwap) {
-    const p = getPlayer(selectedSwap.playerId);
+    const p = selectedSwap.playerId ? getPlayer(selectedSwap.playerId) : null;
     hint.className = 'swap-hint selecting';
-    hint.innerHTML = `<span>🔄 <strong>${p ? p.name : ''}</strong> 선수와 바꿀 다른 선수를 눌러 주세요.</span><button class="role-btn" onclick="cancelSwap()">취소</button>`;
+    hint.innerHTML = `<span>🔄 <strong>${p ? p.name : '빈 자리'}</strong>와 바꿀 자리(또는 빈 자리)를 눌러 주세요.</span><button class="role-btn" onclick="cancelSwap()">취소</button>`;
   } else {
     hint.className = 'swap-hint';
-    hint.textContent = '선수를 두 명 차례로 누르면 서로 자리를 바꿀 수 있어요.';
+    hint.textContent = '⋮⋮ 손잡이를 드래그하거나 두 자리를 차례로 눌러 포지션을 바꿀 수 있어요.';
   }
 
-  teams.forEach((memberIds, tIdx) => {
-    const validIds = memberIds.filter(id => {
-      const p = getPlayer(id);
-      return p && p.present;
-    });
+  const posList = POSITIONS_BY_SIZE[config.teamSize] || POSITIONS_BY_SIZE[4];
 
+  teams.forEach((slotIds, tIdx) => {
+    const count = slotIds.filter(id => id && getPlayer(id)?.present).length;
     const card = document.createElement('div');
     card.className = 'team-card';
 
     const head = document.createElement('div');
     head.className = 'team-head';
-    head.dataset.idx = tIdx;
-    head.innerHTML = `<span>${TEAM_NAMES[tIdx]}</span><span class="team-count">${validIds.length}명</span>`;
+    head.dataset.idx = tIdx % 6;
+    head.innerHTML = `<span>${TEAM_NAMES[tIdx] || (tIdx + 1) + '팀'}</span><span class="team-count">${count}명</span>`;
     card.appendChild(head);
 
     const list = document.createElement('div');
-    list.className = 'team-members';
+    list.className = 'team-slots';
 
-    validIds.forEach((id, mIdx) => {
-      const p = getPlayer(id);
-      const chip = document.createElement('div');
-      const isSel = selectedSwap && selectedSwap.playerId === id;
-      chip.className = 'member-chip' + (isSel ? ' selected' : '');
-      chip.onclick = () => onMemberTap(tIdx, id);
+    slotIds.forEach((id, sIdx) => {
+      const p = id ? getPlayer(id) : null;
+      const isPresent = p && p.present;
+      const pos = posList[sIdx] || { label: `선수${sIdx + 1}`, cls: 'pos-sub' };
 
-      const left = document.createElement('div');
-      left.className = 'member-left';
-      left.innerHTML = `<span class="member-num">${mIdx + 1}</span><span class="member-name">${escapeHtml(p.name)}</span>` +
-        (p.name === '박동은' ? `<span class="member-me">나</span>` : '');
+      const row = document.createElement('div');
+      const isSel = selectedSwap && selectedSwap.teamIdx === tIdx && selectedSwap.slotIdx === sIdx;
+      row.className = 'slot-row' + (!isPresent ? ' empty' : '') + (isSel ? ' selected' : '');
+      row.dataset.team = tIdx;
+      row.dataset.slot = sIdx;
 
-      chip.appendChild(left);
-
-      if (p.role !== 'normal') {
-        const badge = document.createElement('span');
-        badge.className = `tag-badge ${p.role}`;
-        badge.textContent = ROLE_LABEL[p.role];
-        chip.appendChild(badge);
+      if (isPresent) {
+        const handle = document.createElement('span');
+        handle.className = 'drag-handle';
+        handle.textContent = '⋮⋮';
+        handle.addEventListener('pointerdown', e => startDrag(e, tIdx, sIdx, p));
+        row.appendChild(handle);
       }
 
-      list.appendChild(chip);
+      const posPill = document.createElement('span');
+      posPill.className = `pos-pill ${pos.cls}`;
+      posPill.textContent = pos.label;
+      row.appendChild(posPill);
+
+      const playerArea = document.createElement('div');
+      playerArea.className = 'slot-player';
+      playerArea.onclick = () => onSlotTap(tIdx, sIdx, isPresent ? p.id : null);
+
+      if (isPresent) {
+        let badges = '';
+        if (p.name === '박동은') badges += '<span class="badge-me">나</span>';
+        if (p.role === 'new') badges += '<span class="badge-new">신규</span>';
+        playerArea.innerHTML = `<span class="slot-name">${escapeHtml(p.name)} ${badges}</span>`;
+      } else {
+        playerArea.innerHTML = `<span class="slot-name" style="color:var(--text-muted);font-weight:500;">빈 자리</span>`;
+      }
+
+      row.appendChild(playerArea);
+      list.appendChild(row);
     });
 
     card.appendChild(list);
@@ -851,48 +1042,109 @@ function renderTeams() {
   });
 }
 
+/* Pointer-based Touch + Mouse Drag & Drop */
+let dragState = null;
+
+function startDrag(e, teamIdx, slotIdx, player) {
+  e.preventDefault();
+  selectedSwap = null;
+
+  const ghost = document.createElement('div');
+  ghost.className = 'drag-ghost';
+  ghost.textContent = player.name;
+  ghost.style.left = e.clientX + 'px';
+  ghost.style.top = e.clientY + 'px';
+  document.body.appendChild(ghost);
+
+  const srcRow = document.querySelector(`.slot-row[data-team="${teamIdx}"][data-slot="${slotIdx}"]`);
+  if (srcRow) srcRow.classList.add('dragging-source');
+
+  dragState = { teamIdx, slotIdx, ghost, hoverRow: null };
+
+  window.addEventListener('pointermove', onDragMove);
+  window.addEventListener('pointerup', onDragEnd);
+  window.addEventListener('pointercancel', onDragEnd);
+}
+
+function onDragMove(e) {
+  if (!dragState) return;
+  dragState.ghost.style.left = e.clientX + 'px';
+  dragState.ghost.style.top = e.clientY + 'px';
+
+  dragState.ghost.style.display = 'none';
+  const el = document.elementFromPoint(e.clientX, e.clientY);
+  dragState.ghost.style.display = '';
+
+  const targetRow = el ? el.closest('.slot-row') : null;
+  if (dragState.hoverRow && dragState.hoverRow !== targetRow) {
+    dragState.hoverRow.classList.remove('drag-over');
+  }
+  if (targetRow) {
+    targetRow.classList.add('drag-over');
+  }
+  dragState.hoverRow = targetRow;
+}
+
+function onDragEnd() {
+  if (!dragState) return;
+  window.removeEventListener('pointermove', onDragMove);
+  window.removeEventListener('pointerup', onDragEnd);
+  window.removeEventListener('pointercancel', onDragEnd);
+
+  dragState.ghost.remove();
+  document.querySelectorAll('.slot-row').forEach(r => r.classList.remove('dragging-source', 'drag-over'));
+
+  if (dragState.hoverRow) {
+    const t2 = Number(dragState.hoverRow.dataset.team);
+    const s2 = Number(dragState.hoverRow.dataset.slot);
+    swapSlots(dragState.teamIdx, dragState.slotIdx, t2, s2);
+  }
+  dragState = null;
+}
+
+function swapSlots(t1, s1, t2, s2) {
+  if (t1 === t2 && s1 === s2) return;
+  const tmp = teams[t1][s1];
+  teams[t1][s1] = teams[t2][s2];
+  teams[t2][s2] = tmp;
+  saveKey(KEY_TEAMS, teams);
+  renderAll();
+  showToast('포지션을 바꿨어요');
+}
+
 function cancelSwap() {
   selectedSwap = null;
   renderTeams();
 }
 
-function onMemberTap(teamIdx, playerId) {
+function onSlotTap(teamIdx, slotIdx, playerId) {
   if (!selectedSwap) {
-    selectedSwap = { teamIdx, playerId };
+    if (!playerId) return;
+    selectedSwap = { teamIdx, slotIdx, playerId };
     renderTeams();
     return;
   }
-  if (selectedSwap.playerId === playerId) {
+  if (selectedSwap.teamIdx === teamIdx && selectedSwap.slotIdx === slotIdx) {
     selectedSwap = null;
     renderTeams();
     return;
   }
-  const t1 = teams[selectedSwap.teamIdx];
-  const t2 = teams[teamIdx];
-  const i1 = t1.indexOf(selectedSwap.playerId);
-  const i2 = t2.indexOf(playerId);
-  if (i1 !== -1 && i2 !== -1) {
-    t1[i1] = playerId;
-    t2[i2] = selectedSwap.playerId;
-    saveKey(KEY_TEAMS, teams);
-    showToast('자리를 바꿨어요');
-  }
+  swapSlots(selectedSwap.teamIdx, selectedSwap.slotIdx, teamIdx, slotIdx);
   selectedSwap = null;
-  renderAll();
 }
 
 function renderMatches() {
   const container = document.getElementById('matchesList');
   container.innerHTML = '';
-  const n = config.teamCount;
+  const n = teams.length;
   const pairs = [];
-
+  for (let i = 0; i < n; i++) {
+    for (let j = i + 1; j < n; j++) {
+      pairs.push([i, j]);
+    }
+  }
   if (n === 2) {
-    pairs.push([0, 1], [0, 1], [0, 1]);
-  } else if (n === 3) {
-    pairs.push([0, 1], [1, 2], [0, 2]);
-  } else if (n === 4) {
-    pairs.push([0, 1], [2, 3], [0, 2], [1, 3], [0, 3], [1, 2]);
+    pairs.push([0, 1], [0, 1]);
   }
 
   pairs.forEach(([a, b], idx) => {
@@ -907,7 +1159,7 @@ function renderMatches() {
       </div>
       <div class="match-row">
         <div class="match-team">
-          <span class="match-team-name" style="color:var(--team-${['a','b','c','d'][a]})">${TEAM_NAMES[a]}</span>
+          <span class="match-team-name" style="color:var(--team-${a % 6})">${TEAM_NAMES[a]}</span>
           <div class="score-box">
             <button class="score-btn" onclick="changeScore('${key}','a',-1)">-</button>
             <span class="score-val">${sc.a}</span>
@@ -916,7 +1168,7 @@ function renderMatches() {
         </div>
         <span class="vs-badge">VS</span>
         <div class="match-team">
-          <span class="match-team-name" style="color:var(--team-${['a','b','c','d'][b]})">${TEAM_NAMES[b]}</span>
+          <span class="match-team-name" style="color:var(--team-${b % 6})">${TEAM_NAMES[b]}</span>
           <div class="score-box">
             <button class="score-btn" onclick="changeScore('${key}','b',-1)">-</button>
             <span class="score-val">${sc.b}</span>
@@ -949,22 +1201,23 @@ function renderRoster() {
     left.onclick = () => togglePresent(p.id);
     left.innerHTML = `
       <span class="check-box">✓</span>
-      <span class="member-num">${idx + 1}</span>
-      <span class="member-name">${escapeHtml(p.name)}</span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-muted);width:18px;">${idx + 1}</span>
+      <span style="font-size:14px;font-weight:700;">${escapeHtml(p.name)}</span>
     `;
 
     const actions = document.createElement('div');
-    actions.className = 'roster-actions';
+    actions.style.display = 'flex';
+    actions.style.alignItems = 'center';
+    actions.style.gap = '5px';
 
     const roleBtn = document.createElement('button');
     roleBtn.className = 'role-btn';
-    roleBtn.textContent = ROLE_LABEL[p.role];
+    roleBtn.textContent = ROLE_LABEL[p.role] || '일반';
     roleBtn.onclick = () => cycleRole(p.id);
 
     const delBtn = document.createElement('button');
     delBtn.className = 'del-btn';
     delBtn.textContent = '×';
-    delBtn.title = '삭제';
     delBtn.onclick = () => removePlayer(p.id);
 
     actions.appendChild(roleBtn);
@@ -1024,9 +1277,8 @@ function applyBulkPaste() {
   const lines = raw.split(/\r?\n/);
   const parsed = [];
   lines.forEach(line => {
-    const m = line.match(/^\s*\d+\.\s*(.+)$/);
-    if (!m) return;
-    let text = m[1].trim();
+    let text = line.replace(/^\s*\d+\.\s*/, '').trim();
+    if (!text) return;
     let role = 'normal';
     if (/\(신규\)/.test(text)) {
       role = 'new';
@@ -1042,7 +1294,7 @@ function applyBulkPaste() {
     }
   });
   if (parsed.length < 2) {
-    showToast('번호가 붙은 명단(예: 1. 홍길동)을 확인해 주세요');
+    showToast('이름을 2명 이상 입력해 주세요');
     return;
   }
   players = parsed;
@@ -1054,21 +1306,12 @@ function applyBulkPaste() {
   switchTab('teams');
 }
 
-function copyForKakao() {
-  const activeCount = players.filter(p => p.present).length;
-  const lines = [`[오늘 족구 팀 편성] 5층 체육관 19:30 (${activeCount}명)`];
-  teams.forEach((ids, idx) => {
-    const names = ids
-      .map(id => getPlayer(id))
-      .filter(p => p && p.present)
-      .map(p => p.role === 'new' ? `${p.name}(신규)` : p.name);
-    lines.push(`${TEAM_NAMES[idx]} (${names.length}명): ${names.join(', ')}`);
-  });
-  const text = lines.join('\n');
-  const wrap = document.getElementById('shareBoxWrap');
-  const pre = document.getElementById('shareText');
-  pre.textContent = text;
-  wrap.style.display = 'block';
+function showShareBox(title, content) {
+  const box = document.getElementById('shareBox');
+  const pre = document.getElementById('sharePre');
+  document.getElementById('shareBoxTitle').textContent = title;
+  pre.textContent = content;
+  box.classList.add('show');
   try {
     const range = document.createRange();
     range.selectNodeContents(pre);
@@ -1078,14 +1321,39 @@ function copyForKakao() {
   } catch {}
 }
 
+function shareLink() {
+  const hash = '#s=' + encodeStateToHash();
+  try { history.replaceState(null, '', hash); } catch { location.hash = hash; }
+  const url = location.href.split('#')[0] + hash;
+  showShareBox('이 링크를 카톡방에 공유하면, 다른 분도 열어서 팀을 수정할 수 있어요', url);
+}
+
+function copyForKakao() {
+  const activeCount = players.filter(p => p.present).length;
+  const posList = POSITIONS_BY_SIZE[config.teamSize] || POSITIONS_BY_SIZE[4];
+  const lines = [`[오늘 족구 팀 편성] 5층 체육관 19:30 (${activeCount}명)`];
+  teams.forEach((slotIds, tIdx) => {
+    const members = slotIds
+      .map((id, sIdx) => {
+        const p = id ? getPlayer(id) : null;
+        if (!p || !p.present) return null;
+        const pos = posList[sIdx]?.label || '';
+        return `${pos}:${p.name}${p.role === 'new' ? '(신규)' : ''}`;
+      })
+      .filter(Boolean);
+    lines.push(`${TEAM_NAMES[tIdx]} (${members.length}명): ${members.join(' / ')}`);
+  });
+  showShareBox('카톡방에 그대로 붙여넣기 하세요', lines.join('\n'));
+}
+
 function switchTab(tabName) {
   document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tabName));
 }
 
 function syncConfigButtons() {
-  document.querySelectorAll('#teamCountGroup .seg-btn').forEach(b => {
-    b.classList.toggle('active', Number(b.dataset.count) === config.teamCount);
+  document.querySelectorAll('#teamSizeGroup .seg-btn').forEach(b => {
+    b.classList.toggle('active', Number(b.dataset.size) === config.teamSize);
   });
   document.querySelectorAll('#modeGroup .seg-btn').forEach(b => {
     b.classList.toggle('active', b.dataset.mode === config.mode);
@@ -1104,14 +1372,13 @@ function renderAll() {
   renderRoster();
 }
 
-// Event Listeners
 document.querySelectorAll('.nav-tab').forEach(btn => {
   btn.addEventListener('click', () => switchTab(btn.dataset.tab));
 });
 
-document.querySelectorAll('#teamCountGroup .seg-btn').forEach(btn => {
+document.querySelectorAll('#teamSizeGroup .seg-btn').forEach(btn => {
   btn.addEventListener('click', () => {
-    config.teamCount = Number(btn.dataset.count);
+    config.teamSize = Number(btn.dataset.size);
     saveKey(KEY_CONFIG, config);
     generateTeams(true);
     renderAll();
@@ -1133,7 +1400,8 @@ document.getElementById('shuffleBtn').addEventListener('click', () => {
   showToast('팀을 새로 짰어요!');
 });
 
-document.getElementById('copyBtn').addEventListener('click', copyForKakao);
+document.getElementById('shareLinkBtn').addEventListener('click', shareLink);
+document.getElementById('copyTextBtn').addEventListener('click', copyForKakao);
 document.getElementById('resetScoresBtn').addEventListener('click', () => {
   scores = {};
   saveKey(KEY_SCORES, scores);
@@ -1145,6 +1413,13 @@ document.getElementById('addNameInput').addEventListener('keydown', e => {
   if (e.key === 'Enter') addPlayer();
 });
 document.getElementById('bulkApplyBtn').addEventListener('click', applyBulkPaste);
+
+document.getElementById('saveLocalBtn').addEventListener('click', () => {
+  loadedFromHash = false;
+  persistAll();
+  renderHero();
+  showToast('현재 편성을 내 기기에 저장했어요!');
+});
 
 renderAll();
 </script>
