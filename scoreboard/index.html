@@ -1692,7 +1692,7 @@ function startSpeech() {
   rec.onerror = ev => {
     const err = ev && ev.error;
     if (err === 'not-allowed' || err === 'service-not-allowed') {
-      Voice.on = false; Voice.speechRunning = false;
+      Voice.on = false; Voice.speechRunning = false; setVoiceNow('');
       logLine('[오류] 마이크 권한이 거부됐어요. 주소창의 자물쇠 → 마이크 → 허용 후 다시 켜 주세요.', 'err');
       toast('마이크 권한을 허용해 주세요');
       updateVoiceUI();
