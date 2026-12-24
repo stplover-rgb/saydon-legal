@@ -647,6 +647,8 @@ function applyQueryParams() {
     const parts = String(mem).split('|');
     state.members[0] = parts[0].split(',').map(x => x.trim()).filter(Boolean).slice(0, 30);
     state.members[1] = (parts[1] || '').split(',').map(x => x.trim()).filter(Boolean).slice(0, 30);
+  } else if (sp || a !== null || b !== null) {
+    state.members = [[], []];
   }
   winDismissed = ''; courtHintDismissed = false;
 }
