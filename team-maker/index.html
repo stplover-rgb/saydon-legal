@@ -983,6 +983,19 @@
     width: 100%; font-size: 15px; min-height: 48px;
     text-decoration: none; box-sizing: border-box;
   }
+
+  /* 점수판 연동 */
+  .score-row { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  .btn-score {
+    width: 100%; min-height: 50px; box-sizing: border-box; text-decoration: none;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    background: linear-gradient(135deg, #1D4ED8, #0E7490); color: #FFFFFF;
+    border-radius: 12px; font-family: inherit; font-size: 15px; font-weight: 800;
+    box-shadow: 0 4px 14px rgba(29, 78, 216, 0.28);
+  }
+  .btn-score:active { transform: scale(0.98); }
+  .score-sub-row { display: grid; grid-template-columns: 1fr auto; gap: 6px; }
+  .score-sub-row .btn-secondary { text-decoration: none; box-sizing: border-box; white-space: nowrap; }
 </style> 
 </head>
 <body>
@@ -1100,6 +1113,14 @@
 
       <div class="result-row">
         <button class="btn-primary btn-png" id="pngShareBtn">🖼️ 결과 이미지로 저장·공유</button>
+      </div>
+
+      <div class="score-row" id="scoreRow">
+        <a class="btn-score" id="openScoreboardWeb" href="https://stplover-rgb.github.io/saydon-legal/scoreboard/">🏆 이 팀으로 점수판 열기 (음성 웹)</a>
+        <div class="score-sub-row">
+          <a class="btn-secondary" id="openScoreboardMini" href="pickle://mini-app?id=16f01d22-b333-491d-907a-0bc3b2e432f3">🏆 점수판 미니앱 열기</a>
+          <button type="button" class="btn-secondary" id="scoreLinkCopyBtn">📋 링크</button>
+        </div>
       </div>
 
       <div class="manage-row" id="manageRow"></div>
@@ -1982,6 +2003,7 @@ function renderTeams() {
       nameInput.value = val;
       saveTeamNames();
       renderMatches();
+      updateScoreboardLinks();
     });
     head.appendChild(nameInput);
 
@@ -3258,6 +3280,33 @@ function renderAll() {
   renderTeams();
   renderMatches();
   renderRoster();
+  updateScoreboardLinks();
+}
+
+/* ------------------------------------------------------------------ */
+/* 만능 점수판 연동 (웹 음성 점수판 · 점수판 미니앱)                     */
+/* ------------------------------------------------------------------ */
+const SCOREBOARD_WEB_URL = 'https://stplover-rgb.github.io/saydon-legal/scoreboard/';
+const SCOREBOARD_MINI_URL = 'pickle://mini-app?id=16f01d22-b333-491d-907a-0bc3b2e432f3';
+function buildScoreboardQuery() {
+  const a = teamDisplayName(0) || '청팀';
+  const b = teamDisplayName(1) || '홍팀';
+  const membersOf = ti => (state.teams[ti] || []).map(id => (id ? getPlayer(id) : null)).filter(p => p && p.present).map(p => p.name);
+  const ma = membersOf(0), mb = membersOf(1);
+  const parts = [
+    'sport=' + encodeURIComponent(currentSport),
+    'a=' + encodeURIComponent(a),
+    'b=' + encodeURIComponent(b)
+  ];
+  if (ma.length || mb.length) parts.push('members=' + encodeURIComponent(ma.join(',') + '|' + mb.join(',')));
+  return parts.join('&');
+}
+function scoreboardWebUrl() { return SCOREBOARD_WEB_URL + '?' + buildScoreboardQuery(); }
+function updateScoreboardLinks() {
+  const webA = document.getElementById('openScoreboardWeb');
+  if (webA) webA.setAttribute('href', scoreboardWebUrl());
+  const miniA = document.getElementById('openScoreboardMini');
+  if (miniA) miniA.setAttribute('href', SCOREBOARD_MINI_URL);
 }
 
 /* ------------------------------------------------------------------ */
@@ -3339,6 +3388,9 @@ document.getElementById('draftApplyBtn').addEventListener('click', applyKakaoDra
 
 /* 결과 이미지 */
 document.getElementById('pngShareBtn').addEventListener('click', openResultImage);
+document.getElementById('scoreLinkCopyBtn').addEventListener('click', () => {
+  showShareBox('점수판 링크를 길게 눌러 복사한 뒤 브라우저에서 열어 주세요', scoreboardWebUrl());
+});
 document.getElementById('imgModalClose').addEventListener('click', closeResultImage);
 document.getElementById('imgModal').addEventListener('click', e => {
   if (e.target && e.target.id === 'imgModal') closeResultImage();
