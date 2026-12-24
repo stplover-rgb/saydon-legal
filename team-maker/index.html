@@ -940,20 +940,20 @@
       <div class="roster-list" id="rosterList"></div>
     </div>
 
-    <div class="card" id="importJokguCard">
+    <div class="card" id="exampleRosterCard">
       <div class="row-card">
         <div>
-          <div style="font-weight:800;font-size:14px;">⚽ 삼일교회 족구 명단 불러오기</div>
-          <div class="sub-text" style="margin-top:2px;">15명 명단 중 이 종목 명단에 없는 이름만 추가돼요.</div>
+          <div style="font-weight:800;font-size:14px;">✨ 예시 명단 채우기</div>
+          <div class="sub-text" style="margin-top:2px;">예시 이름(선수 1~선수 8) 중 지금 명단에 없는 이름만 추가돼요.</div>
         </div>
-        <button class="btn-secondary" id="importJokguBtn">불러오기</button>
+        <button class="btn-secondary" id="fillExampleBtn">채우기</button>
       </div>
     </div>
 
     <div class="card">
       <div style="font-weight:800;font-size:14px;">📋 카톡 인원 공지 붙여넣기</div>
       <div class="sub-text" style="margin-top:2px;">번호가 붙은 목록이나 한 줄씩 적힌 이름 명단을 붙여넣으면 한 번에 적용돼요.</div>
-      <textarea class="textarea" id="bulkInput" placeholder="강은성&#10;박동은&#10;장준호&#10;..."></textarea>
+      <textarea class="textarea" id="bulkInput" placeholder="선수 1&#10;선수 2&#10;선수 3&#10;..."></textarea>
       <div style="display:flex;justify-content:flex-end;margin-top:8px;">
         <button class="btn-secondary" id="bulkApplyBtn">명단 적용하기</button>
       </div>
@@ -976,8 +976,7 @@ const SPORTS = [
     id: 'jokgu', emoji: '⚽', name: '족구', hero: '⚽ 족구 팀 짜기', suffix: '팀',
     sizes: [3, 4, 5], defaultSize: 4,
     roles: [['normal', '일반'], ['atk', '공격'], ['tos', '토스'], ['def', '수비'], ['new', '신규']],
-    extra: '📍 5층 체육관 · 🕖 목요일 19:30~22:00',
-    memoPlaceholder: '예: 5층 체육관 19:30'
+    memoPlaceholder: '예: 우리 동네 체육관 · 목요일 저녁'
   },
   {
     id: 'soccer', emoji: '⚽', name: '축구', hero: '⚽ 축구 팀 짜기', suffix: '팀',
@@ -1039,32 +1038,23 @@ const SPORTS = [
   }
 ];
 
-/* 기존 족구 팀 짜기의 삼일교회 15명 명단 그대로 */
-const JOKGU_DEFAULT_PLAYERS = [
-  { id: 'p1', name: '강은성', present: true, role: 'normal' },
-  { id: 'p2', name: '박동은', present: true, role: 'normal' },
-  { id: 'p3', name: '장준호', present: true, role: 'normal' },
-  { id: 'p4', name: '한정수', present: true, role: 'normal' },
-  { id: 'p5', name: '박종오', present: true, role: 'normal' },
-  { id: 'p6', name: '장원석', present: true, role: 'new' },
-  { id: 'p7', name: '이장훈', present: true, role: 'normal' },
-  { id: 'p8', name: '강석일', present: true, role: 'normal' },
-  { id: 'p9', name: '이경태', present: true, role: 'normal' },
-  { id: 'p10', name: '정기문', present: true, role: 'normal' },
-  { id: 'p11', name: '윤옥엽', present: true, role: 'normal' },
-  { id: 'p12', name: '박현진', present: true, role: 'normal' },
-  { id: 'p13', name: '김다울', present: true, role: 'normal' },
-  { id: 'p14', name: '조영복', present: true, role: 'normal' },
-  { id: 'p15', name: '이동관', present: true, role: 'normal' }
+/* 처음 열었을 때 바로 써 볼 수 있는 예시 명단 */
+const EXAMPLE_PLAYERS = [
+  { id: 'p1', name: '선수 1', present: true, role: 'normal' },
+  { id: 'p2', name: '선수 2', present: true, role: 'normal' },
+  { id: 'p3', name: '선수 3', present: true, role: 'normal' },
+  { id: 'p4', name: '선수 4', present: true, role: 'normal' },
+  { id: 'p5', name: '선수 5', present: true, role: 'normal' },
+  { id: 'p6', name: '선수 6', present: true, role: 'normal' },
+  { id: 'p7', name: '선수 7', present: true, role: 'normal' },
+  { id: 'p8', name: '선수 8', present: true, role: 'normal' }
 ];
 
 const TEAM_LETTERS = 'ABCDEFGHIJ';
 const MAX_TEAMS = 10;
 const KEY_PREFIX = 'stm_v1_';
-const PAGES_URL = 'https://stplover-rgb.github.io/saydon-legal/team-maker/';
-const SHARE_BASE = (location.hostname === 'stplover-rgb.github.io')
-  ? location.href.split('#')[0]
-  : PAGES_URL;
+/* 공유 링크는 지금 페이지가 열린 주소에 #s= 해시를 붙여 만든다 */
+const SHARE_BASE = location.href.split('#')[0];
 
 let currentSport = 'jokgu';
 let state = null;
@@ -1257,7 +1247,7 @@ function sizeBtnLabel(sport, v) {
 /* 종목별 상태 로드/기본값                                             */
 /* ------------------------------------------------------------------ */
 function defaultPlayersForSport(sportId) {
-  if (sportId === 'jokgu') return clone(JOKGU_DEFAULT_PLAYERS);
+  if (sportId === 'jokgu') return clone(EXAMPLE_PLAYERS);
   return [];
 }
 
@@ -1288,7 +1278,7 @@ function loadSport(sportId) {
   };
   if (!Array.isArray(st.players)) st.players = base.players;
   st.players = st.players.filter(p => p && typeof p === 'object' && typeof p.name === 'string')
-    .map(p => ({ id: String(p.id || newId()), name: p.name, present: p.present !== false, role: p.role || 'normal' }));
+    .map(p => ({ id: String(p.id || newId()), name: p.name, present: p.present !== false, role: p.role || 'normal', me: p.me === true }));
   if (!st.config || typeof st.config !== 'object') st.config = base.config;
   st.config.teamSize = clampSize(sport, Number(st.config.teamSize) || sport.defaultSize);
   st.config.mode = st.config.mode === 'random' ? 'random' : 'balance';
@@ -1678,7 +1668,6 @@ function renderControls() {
     legendEl.textContent = '';
     legendEl.style.display = 'none';
   }
-  document.getElementById('importJokguCard').style.display = (sport.id === 'jokgu') ? 'none' : '';
 }
 
 function syncMemoChips() {
@@ -1789,7 +1778,7 @@ function renderTeams() {
 
       if (isPresent) {
         let badges = '';
-        if (p.name === '박동은') badges += '<span class="badge-me">나</span>';
+        if (p.me) badges += '<span class="badge-me">나</span>';
         if (p.role === 'new') badges += '<span class="badge-new">신규</span>';
         playerArea.innerHTML = `<span class="slot-name">${escapeHtml(p.name)} ${badges}</span>`;
       } else {
@@ -2006,6 +1995,14 @@ function renderRoster() {
       actions.appendChild(roleBtn);
     }
 
+    const meBtn = document.createElement('button');
+    meBtn.className = 'role-btn';
+    meBtn.textContent = p.me ? '나 ✓' : '나';
+    meBtn.setAttribute('aria-label', `${p.name} 내 이름으로 표시`);
+    meBtn.style.borderColor = p.me ? 'var(--court)' : '';
+    meBtn.onclick = () => toggleMe(p.id);
+    actions.appendChild(meBtn);
+
     const delBtn = document.createElement('button');
     delBtn.className = 'del-btn';
     delBtn.textContent = '×';
@@ -2092,22 +2089,33 @@ function applyBulkPaste() {
   switchTab('teams');
 }
 
-function importJokguRoster() {
+function toggleMe(id) {
+  const p = getPlayer(id);
+  if (!p) return;
+  const wasMe = p.me === true;
+  state.players.forEach(x => { x.me = false; });
+  p.me = !wasMe;
+  savePlayers();
+  renderAll();
+  showToast(p.me ? `${p.name} 님을 '나'로 표시했어요` : "'나' 표시를 해제했어요");
+}
+
+function fillExampleRoster() {
   let added = 0;
-  JOKGU_DEFAULT_PLAYERS.forEach(jp => {
-    if (!state.players.some(p => p.name === jp.name)) {
-      state.players.push({ id: newId(), name: jp.name, present: true, role: 'normal' });
+  EXAMPLE_PLAYERS.forEach(ep => {
+    if (!state.players.some(p => p.name === ep.name)) {
+      state.players.push({ id: newId(), name: ep.name, present: true, role: 'normal' });
       added++;
     }
   });
   if (!added) {
-    showToast('이미 모든 이름이 명단에 있어요');
+    showToast('이미 예시 명단이 다 있어요');
     return;
   }
   savePlayers();
   generateTeams(true);
   renderAll();
-  showToast(`삼일교회 멤버 ${added}명을 명단에 추가했어요`);
+  showToast(`예시 멤버 ${added}명을 명단에 추가했어요`);
 }
 
 /* ------------------------------------------------------------------ */
@@ -2293,7 +2301,7 @@ document.getElementById('addNameInput').addEventListener('keydown', e => {
   if (e.key === 'Enter') addPlayer();
 });
 document.getElementById('bulkApplyBtn').addEventListener('click', applyBulkPaste);
-document.getElementById('importJokguBtn').addEventListener('click', importJokguRoster);
+document.getElementById('fillExampleBtn').addEventListener('click', fillExampleRoster);
 document.getElementById('saveLocalBtn').addEventListener('click', () => {
   loadedFromHash = false;
   persistAll();
