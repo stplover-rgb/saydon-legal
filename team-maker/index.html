@@ -838,7 +838,152 @@
     text-overflow: ellipsis;
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-</style>
+
+  /* ===== 카톡 공지 불러오기 ===== */
+  .kakao-card {
+    border-color: var(--accent);
+    border-width: 1.5px;
+  }
+  .kakao-title {
+    font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: 18px;
+    line-height: 1.3;
+    color: var(--text);
+  }
+  .kakao-input { margin-top: 8px; min-height: 86px; }
+  .kakao-btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .kakao-btn-row .btn-primary { flex: 1 1 150px; }
+  .kakao-btn-row .btn-secondary { flex: 0 1 auto; }
+  .kakao-image-box {
+    display: none;
+    margin-top: 10px;
+    padding: 10px;
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    background: var(--surface-2);
+  }
+  .kakao-image-box.show { display: block; }
+  .image-pick-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .file-label { cursor: pointer; }
+  .file-label input { display: none; }
+  .prompt-link { text-decoration: none; }
+  .capture-preview { display: none; margin-top: 10px; }
+  .capture-preview.show { display: block; }
+  .capture-preview img {
+    display: block;
+    width: 100%;
+    max-height: 60vh;
+    object-fit: contain;
+    border-radius: 10px;
+    background: #0B140F;
+  }
+  .capture-preview-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px;
+  }
+
+  .kakao-draft {
+    display: none;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+  }
+  .kakao-draft.show { display: block; }
+  .draft-head {
+    font-weight: 800; font-size: 14px; margin-bottom: 8px;
+    display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline;
+  }
+  .draft-head span { font-weight: 600; font-size: 12px; color: var(--text-muted); }
+  .draft-row { display: flex; align-items: flex-start; gap: 6px; margin-bottom: 8px; }
+  .draft-label {
+    flex: 0 0 56px; font-size: 12px; font-weight: 800; color: var(--text-muted); padding-top: 10px;
+  }
+  .draft-label b { color: var(--text); }
+  .draft-row .input { flex: 1; min-height: 40px; padding: 8px 10px; font-size: 13px; }
+  .draft-chips { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 5px; }
+  .draft-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 9px;
+    min-height: 36px;
+    border-radius: 999px;
+    cursor: pointer;
+    line-height: 1.2;
+  }
+  .draft-chip.active { background: var(--court); border-color: var(--court); color: #FFFFFF; }
+  .draft-chip.muted {
+    color: var(--text-muted);
+    background: var(--surface-2);
+    text-decoration: line-through;
+    cursor: default;
+  }
+  .draft-chip .chip-role {
+    font-size: 10px; font-weight: 800;
+    background: var(--accent-soft); color: var(--accent-text);
+    padding: 1px 5px; border-radius: 6px;
+  }
+  .draft-chip .chip-x {
+    border: none; background: transparent; color: var(--text-muted);
+    font-family: inherit; font-size: 16px; font-weight: 800; line-height: 1;
+    padding: 4px 3px; cursor: pointer; min-width: 24px; min-height: 28px;
+  }
+  .draft-add { flex: 1; display: flex; gap: 6px; min-width: 0; }
+  .draft-add .btn-secondary { min-height: 40px; padding: 6px 12px; }
+  .draft-foot { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .draft-check {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12px; color: var(--text-muted); font-weight: 700; cursor: pointer;
+  }
+  .draft-check input { width: 18px; height: 18px; accent-color: var(--court); }
+  .draft-apply { width: 100%; font-size: 15px; min-height: 48px; }
+
+  /* 결과 이미지 */
+  .result-row { margin-top: 8px; }
+  .btn-png { width: 100%; }
+  .img-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(5, 12, 8, 0.74);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 12px calc(14px + env(safe-area-inset-bottom));
+  }
+  .img-modal.show { display: flex; }
+  .img-modal-card {
+    width: 100%;
+    max-width: 560px;
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.4);
+  }
+  .img-modal-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 10px 12px; font-weight: 800; font-size: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .img-modal-body {
+    flex: 1; min-height: 0; overflow-y: auto; padding: 12px;
+    background: var(--surface-2); text-align: center;
+  }
+  .img-modal-body img {
+    max-width: 100%; height: auto; border-radius: 12px; box-shadow: var(--shadow);
+  }
+  .img-modal-foot { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px; }
+  .img-save-link {
+    width: 100%; font-size: 15px; min-height: 48px;
+    text-decoration: none; box-sizing: border-box;
+  }
+</style> 
 </head>
 <body>
 <div class="wrap">
@@ -876,6 +1021,69 @@
 
   <!-- TAB 1: TEAMS -->
   <section class="tab-panel active" id="panel-teams">
+    <div class="card kakao-card" id="kakaoCard">
+      <div class="kakao-title">📥 카톡 공지 붙여넣기</div>
+      <div class="sub-text" style="margin-top:2px;">카톡 공지를 그대로 붙여넣으면 종목·일시·장소·참가 인원을 읽어서 팀까지 한 번에 짜 드려요.</div>
+      <textarea class="textarea kakao-input" id="kakaoInput" placeholder="예) 이번 주 풋살 모임&#10;12월 26일 (토) 오후 4시&#10;장소: ○○체육관&#10;1. 선수 1 (GK)&#10;2. 선수 2&#10;불참: 선수 3"></textarea>
+      <div class="kakao-btn-row">
+        <button type="button" class="btn-primary" id="kakaoParseBtn">✨ 공지 분석하기</button>
+        <button type="button" class="btn-secondary" id="kakaoImageToggle">🖼️ 캡처 이미지로 불러오기</button>
+        <button type="button" class="btn-secondary" id="kakaoSampleBtn">예시로 체험</button>
+      </div>
+
+      <div class="kakao-image-box" id="kakaoImageBox">
+        <div class="image-pick-row">
+          <label class="btn-secondary file-label">📷 캡처 이미지 선택
+            <input type="file" id="captureInput" accept="image/*">
+          </label>
+          <a class="btn-secondary prompt-link" href="prompt:만능 팀 짜기에 넣을 카톡 캡처를 보낼게요. 시간·장소·참가 인원을 텍스트로 뽑아 주세요.">💬 피클에게 캡처 분석 부탁하기</a>
+        </div>
+        <div class="sub-text" style="margin-top:6px;">고른 이미지는 이 화면에서만 보이고 어디로도 전송되지 않아요. 캡처 속 글자를 정확히 옮기려면 피클에게 분석을 부탁해 주세요.</div>
+        <div class="capture-preview" id="capturePreview">
+          <img id="captureImg" alt="선택한 카톡 캡처 미리보기">
+          <div class="capture-preview-bar">
+            <span class="sub-text">화면에 크게 띄워 두고 시간·장소·인원을 옮겨 적어 보세요.</span>
+            <button type="button" class="role-btn" id="captureCloseBtn">닫기</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="kakao-draft" id="kakaoDraft">
+        <div class="draft-head">📋 이렇게 읽었어요 <span>틀린 부분은 고치거나 빼 주세요</span></div>
+        <div class="draft-row">
+          <span class="draft-label">종목</span>
+          <div class="draft-chips" id="draftSports"></div>
+        </div>
+        <div class="draft-row">
+          <span class="draft-label">일시</span>
+          <input class="input" id="draftWhen" type="text" maxlength="40" placeholder="일시 (비워도 돼요)">
+        </div>
+        <div class="draft-row">
+          <span class="draft-label">장소</span>
+          <input class="input" id="draftPlace" type="text" maxlength="40" placeholder="장소 (비워도 돼요)">
+        </div>
+        <div class="draft-row">
+          <span class="draft-label">참가 <b id="draftCount">0명</b></span>
+          <div class="draft-chips" id="draftPlayers"></div>
+        </div>
+        <div class="draft-row">
+          <span class="draft-label">추가</span>
+          <div class="draft-add">
+            <input class="input" id="draftAddName" type="text" maxlength="20" placeholder="이름 (예: 홍길동 GK)">
+            <button type="button" class="btn-secondary" id="draftAddBtn">＋ 추가</button>
+          </div>
+        </div>
+        <div class="draft-row" id="draftExcludedRow" style="display:none;">
+          <span class="draft-label">제외됨</span>
+          <div class="draft-chips" id="draftExcluded"></div>
+        </div>
+        <div class="draft-foot">
+          <label class="draft-check"><input type="checkbox" id="draftReplace" checked> 이번 명단으로 교체 (체크를 풀면 기존 명단에 추가)</label>
+          <button type="button" class="btn-primary draft-apply" id="draftApplyBtn">⚡ 이대로 초기 팀 배치하기</button>
+        </div>
+      </div>
+    </div>
+
     <div class="card">
       <div class="controls-row">
         <div id="sizeControl"></div>
@@ -888,6 +1096,10 @@
         <button class="btn-primary" id="shuffleBtn">🎲 랜덤 팀 짜기</button>
         <button class="btn-secondary" id="shareLinkBtn">🔗 링크 공유</button>
         <button class="btn-secondary" id="copyTextBtn">📋 카톡 글</button>
+      </div>
+
+      <div class="result-row">
+        <button class="btn-primary btn-png" id="pngShareBtn">🖼️ 결과 이미지로 저장·공유</button>
       </div>
 
       <div class="manage-row" id="manageRow"></div>
@@ -959,6 +1171,22 @@
       </div>
     </div>
   </section>
+</div>
+
+<div class="img-modal" id="imgModal">
+  <div class="img-modal-card">
+    <div class="img-modal-head">
+      <span>🖼️ 팀 편성 결과 이미지</span>
+      <button type="button" class="role-btn" id="imgModalClose">닫기</button>
+    </div>
+    <div class="img-modal-body">
+      <img id="resultImg" alt="팀 편성 결과 이미지 미리보기">
+    </div>
+    <div class="img-modal-foot">
+      <a class="btn-primary img-save-link" id="pngDownload" download="team-result.png" href="#">📤 저장·공유 (카톡으로 보내기)</a>
+      <div class="sub-text">버튼을 누르면 공유 시트가 열려 카톡으로 바로 보낼 수 있어요.</div>
+    </div>
+  </div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -1130,11 +1358,13 @@ function saveTeams() { saveKey(sportKey('teams'), state.teams); }
 function saveTeamNames() { saveKey(sportKey('teamNames'), state.teamNames); }
 function saveScores() { saveKey(sportKey('scores'), state.scores); }
 function saveMemo() { saveKey(sportKey('memo'), state.memo || ''); }
+function saveWhen() { saveKey(sportKey('when'), state.when || ''); }
+function savePlace() { saveKey(sportKey('place'), state.place || ''); }
 function saveCustomPositions() { saveKey(sportKey('customPositions'), state.customPositions || []); }
 
 function persistAll() {
   savePlayers(); saveConfig(); saveTeams(); saveTeamNames();
-  saveScores(); saveMemo(); saveCustomPositions();
+  saveScores(); saveMemo(); saveWhen(); savePlace(); saveCustomPositions();
 }
 
 function showToast(msg) {
@@ -1260,6 +1490,8 @@ function defaultState(sportId) {
     teamNames: [],
     scores: {},
     memo: '',
+    when: '',
+    place: '',
     customPositions: []
   };
 }
@@ -1274,6 +1506,8 @@ function loadSport(sportId) {
     teamNames: loadJSON(sportKeyFor(sportId, 'teamNames'), []),
     scores: loadJSON(sportKeyFor(sportId, 'scores'), {}),
     memo: loadJSON(sportKeyFor(sportId, 'memo'), ''),
+    when: loadJSON(sportKeyFor(sportId, 'when'), ''),
+    place: loadJSON(sportKeyFor(sportId, 'place'), ''),
     customPositions: loadJSON(sportKeyFor(sportId, 'customPositions'), [])
   };
   if (!Array.isArray(st.players)) st.players = base.players;
@@ -1291,6 +1525,8 @@ function loadSport(sportId) {
   if (!Array.isArray(st.teamNames)) st.teamNames = [];
   if (!st.scores || typeof st.scores !== 'object') st.scores = {};
   if (typeof st.memo !== 'string') st.memo = '';
+  if (typeof st.when !== 'string') st.when = '';
+  if (typeof st.place !== 'string') st.place = '';
   if (!Array.isArray(st.customPositions)) st.customPositions = [];
   return st;
 }
@@ -1324,6 +1560,8 @@ function encodeStateToHash() {
     t: state.teams,
     n: state.teamNames,
     m: state.memo || '',
+    w: state.when || '',
+    l: state.place || '',
     cp: state.customPositions || []
   };
   return b64urlEncode(JSON.stringify(payload));
@@ -1349,6 +1587,8 @@ function hydrateSharedState(sport, d) {
     teamNames: Array.isArray(d.n) ? d.n.map(x => String(x)) : [],
     scores: {},
     memo: typeof d.m === 'string' ? d.m : '',
+    when: typeof d.w === 'string' ? d.w : '',
+    place: typeof d.l === 'string' ? d.l : '',
     customPositions: Array.isArray(d.cp) ? d.cp.map(x => String(x)).slice(0, 15) : []
   };
   if (!st.teams || !st.teams.length) st.teams = null;
@@ -1527,7 +1767,7 @@ function renderHero() {
   const activeCount = state.players.filter(p => p.present).length;
   document.getElementById('heroCountBadge').textContent = `출석 ${activeCount}명`;
   document.getElementById('rosterTabCount').textContent = state.players.length;
-  document.getElementById('heroDate').textContent = '📅 ' + formatToday();
+  document.getElementById('heroDate').textContent = '📅 ' + (state.when || formatToday());
 
   const sizes = state.teams.map(t => t.filter(id => id && getPlayer(id) && getPlayer(id).present).length).join('·');
   const unit = sport.groupMode ? '조' : '팀';
@@ -1538,6 +1778,7 @@ function renderHero() {
   document.getElementById('heroSplitInfo').textContent = `${sizeWord} · ${state.teams.length}${unit} (${sizes})`;
 
   const extras = [];
+  if (state.place) extras.push('📍 ' + state.place);
   if (sport.extra) extras.push(sport.extra);
   if (state.memo) extras.push('📝 ' + state.memo);
   document.getElementById('heroExtra').textContent = extras.join('  ');
@@ -1593,14 +1834,33 @@ function renderControls() {
     modeWrap.innerHTML = '';
   }
 
-  /* 메모 */
+  /* 일시 · 장소 · 메모 */
   const memoWrap = document.getElementById('memoControl');
   const chips = sport.memoChips || [];
-  memoWrap.innerHTML = `<div class="control-label" style="margin-top:10px;">메모</div>
+  memoWrap.innerHTML = `<div class="control-label" style="margin-top:10px;">일시 · 장소</div>
+    <div class="memo-row">
+      <input class="input memo-input" id="whenInput" type="text" maxlength="40" placeholder="예: 12월 25일 (금) 오후 7시 30분">
+      <input class="input memo-input" id="placeInput" type="text" maxlength="40" placeholder="예: ○○체육관">
+    </div>
+    <div class="control-label" style="margin-top:10px;">메모</div>
     <div class="memo-row">
       <input class="input memo-input" id="memoInput" type="text" maxlength="60" placeholder="${escapeHtml(sport.memoPlaceholder || '메모를 적어 두세요')}">
       ${chips.length ? `<div class="chip-row">${chips.map(c => `<button type="button" class="chip" data-chip="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join('')}</div>` : ''}
     </div>`;
+  const whenInput = document.getElementById('whenInput');
+  whenInput.value = state.when || '';
+  whenInput.addEventListener('input', () => {
+    state.when = whenInput.value.trim();
+    saveWhen();
+    renderHero();
+  });
+  const placeInput = document.getElementById('placeInput');
+  placeInput.value = state.place || '';
+  placeInput.addEventListener('input', () => {
+    state.place = placeInput.value.trim();
+    savePlace();
+    renderHero();
+  });
   const memoInput = document.getElementById('memoInput');
   memoInput.value = state.memo || '';
   memoInput.addEventListener('input', () => {
@@ -2221,9 +2481,13 @@ function buildKakaoText() {
   const sport = getSport();
   const activeCount = state.players.filter(p => p.present).length;
   const slots = getSlots(sport, state.config.teamSize, state.customPositions);
-  const header = `[${sport.emoji} ${sport.name} ${sport.groupMode ? '조 편성' : '팀 편성'}] ${formatToday()} · 출석 ${activeCount}명`;
-  const lines = [header];
+  const unit = sport.groupMode ? '조' : '팀';
+  const lines = [`${sport.emoji} [${sport.name} ${sport.groupMode ? '조 편성' : '팀 편성'}]`];
+  lines.push(`📅 ${state.when || formatToday()}`);
+  if (state.place) lines.push(`📍 ${state.place}`);
+  lines.push(`👥 참석 ${activeCount}명 · ${state.teams.length}${unit}`);
   if (state.memo) lines.push(`📝 ${state.memo}`);
+  lines.push('');
   state.teams.forEach((slotIds, tIdx) => {
     const name = teamDisplayName(tIdx);
     const members = slotIds.map((id, sIdx) => {
@@ -2232,7 +2496,8 @@ function buildKakaoText() {
       const pos = (slots[sIdx] || { label: `선수${sIdx + 1}` }).label;
       return `${pos} ${p.name}${p.role === 'new' ? '(신규)' : ''}`;
     }).filter(Boolean);
-    lines.push(`${sport.groupMode ? '▫' : '▪'} ${name} (${members.length}명): ${members.length ? members.join(' / ') : '비어 있음'}`);
+    lines.push(`${sport.groupMode ? '▫' : '▪'} ${name} (${members.length}명)`);
+    lines.push(members.length ? '   ' + members.join(' · ') : '   비어 있음');
   });
   return lines.join('\n');
 }
@@ -2251,6 +2516,731 @@ function copyShareContent() {
     sel.addRange(range);
   } catch {}
   showToast('전체 선택했어요 · 길게 눌러 복사해 주세요');
+}
+
+/* ------------------------------------------------------------------ */
+/* 카톡 공지 자동 파싱                                                 */
+/* ------------------------------------------------------------------ */
+/* ==== KAKAO_PARSER_START ==== */
+const KAKAO_CIRCLED = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳';
+const KAKAO_SPORT_WORDS = [
+  ['futsal', ['풋살']],
+  ['jokgu', ['족구']],
+  ['badminton', ['배드민턴']],
+  ['tabletennis', ['탁구']],
+  ['tennis', ['테니스']],
+  ['basketball', ['농구']],
+  ['volleyball', ['배구']],
+  ['golf', ['골프', '볼링']],
+  ['free', ['피구', '체육대회', '운동회']],
+  ['soccer', ['축구']]
+];
+const KAKAO_ROLE_WORDS = {
+  jokgu: { atk: ['공격', '공격수', 'atk'], tos: ['토스', 'tos'], def: ['수비', '수비수', '좌수비', '우수비', 'def'], new: ['신규', '게스트', '초보', '용병', 'new'] },
+  soccer: { fw: ['fw', '공격', '공격수', '스트라이커', '포워드'], mf: ['mf', '미드', '미드필더', '중원'], df: ['df', '수비', '수비수', '디펜더'], gk: ['gk', '골키퍼', '키퍼'] },
+  futsal: { pivo: ['피보', 'pivo'], ala: ['아라', 'ala'], fixo: ['픽소', 'fixo'], gk: ['gk', '골키퍼', '골레이로', '키퍼'] },
+  basketball: { g: ['g', '가드'], f: ['f', '포워드'], c: ['c', '센터'] },
+  volleyball: { set: ['세터', 'setter', 'set'], atk: ['공격', '공격수', 'atk'], def: ['수비', 'def'], lib: ['리베로', 'libero', 'lib'] }
+};
+const KAKAO_STOPWORDS = new Set([
+  '장소', '위치', '일시', '시간', '날짜', '회비', '주차', '준비물', '참석', '참석자', '참가', '참가자', '공지', '마감',
+  '인원', '정원', '복장', '장비', '문의', '연락', '신청', '신청자', '명단', '확인', '부탁', '모임', '운동', '경기',
+  '종목', '날씨', '우천', '뒤풀이', '식사', '변경', '알림', '투표', '댓글', '체육관', '구장', '코트', '센터', '공원',
+  '학교', '운동장', '풋살장', '족구장', '탁구장', '테니스장', '골프장', '볼링장', '배구장', '농구장', '배드민턴장',
+  '수영장', '경기장', '오전', '오후', '아침', '점심', '저녁', '밤', '새벽', '오늘', '내일', '모레', '매주', '이번',
+  '다음', '우리', '함께', '전체', '이상', '이하', '이용', '출석', '결석', '예약', '도착', '출발', '집합', '이동',
+  '픽업', '주말', '평일', '공휴일', '회식', '식대', '음료', '수건', '양말', '실내화', '신발', '준비', '당일', '현장',
+  '온라인', '신규', '게스트', '초보', '용병', '일반', '공격', '수비', '토스', '피보', '아라', '픽소', '세터', '리베로',
+  '골키퍼', '가드', '포워드', '참고', '안내', '명단제출', '연락처', '댓글주세요', '참석여부', '가능여부', '확정', '정기', '정모', '번개'
+]);
+const KAKAO_BAD_END = /(합니다|해요|해여|하세요|주세요|바랍니다|드립니다|드려요|있어요|있습니다|없어요|없습니다|됩니다|갑니다|옵니다|가요|와요|해줘|주세여|세요|습니다|니까|는데|지만|면서|려면|어서|아서|해도|하면|되면|이면)$/;
+const KAKAO_PARTICLES = ['에서', '으로', '에게', '께서', '부터', '까지', '은', '는', '이', '가', '을', '를', '도', '만', '와', '과', '의', '에', '로', '님'];
+const KAKAO_INFO_RE = /(장소|위치|일시|날짜|시간|회비|주차|준비물|공지|마감|정원|복장|장비|문의|연락|신청|날씨|우천|뒤풀이|식사|알림|변경|참고|출석\s*체크|체육관|구장|코트|공원|학교|운동장|풋살장|족구장|탁구장|테니스장|골프장|볼링장|배구장|농구장|배드민턴장|수영장|경기장)/;
+
+function kakaoPreprocess(text) {
+  let out = String(text == null ? '' : text).replace(/\r/g, '').replace(/\u00a0/g, ' ');
+  out = out.replace(/^[ \t]*([①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳])[ \t]*/gm, (m, c) => (KAKAO_CIRCLED.indexOf(c) + 1) + '. ');
+  return out;
+}
+
+function detectKakaoSport(text) {
+  const src = String(text || '');
+  let best = null;
+  let bestIdx = Infinity;
+  KAKAO_SPORT_WORDS.forEach(([id, words]) => {
+    words.forEach(w => {
+      const i = src.indexOf(w);
+      if (i !== -1 && i < bestIdx) { bestIdx = i; best = id; }
+    });
+  });
+  return best;
+}
+
+function kakaoDateLabel(offsetDays) {
+  const days = ['일', '월', '화', '수', '목', '금', '토'];
+  const d = new Date(Date.now() + offsetDays * 86400000);
+  return `${d.getMonth() + 1}월 ${d.getDate()}일 (${days[d.getDay()]})`;
+}
+
+function fmtKakaoTime(period, h, m) {
+  let hh = Number(h);
+  const mm = Number(m) || 0;
+  let p = period || '';
+  if (!p && hh >= 13 && hh <= 23) p = '오후';
+  if (hh > 12) hh = hh - 12;
+  let s = (p ? p + ' ' : '') + hh + '시';
+  if (mm) s += ' ' + mm + '분';
+  return s;
+}
+
+function kakaoFindDate(src) {
+  let m;
+  const reMd = /(\d{1,2})\s*월\s*(\d{1,2})\s*일\s*(?:[\(\[]\s*([일월화수목금토])\s*(?:요일|요)?\s*[\)\]]|([일월화수목금토])요일)?/;
+  const reSlash = /(^|[^\d\/])(\d{1,2})\s*[\/.]\s*(\d{1,2})(?=$|[^\d\/.])\s*(?:[\(\[]\s*([일월화수목금토])\s*(?:요일|요)?\s*[\)\]]|([일월화수목금토])요일)?/;
+  if ((m = src.match(reMd))) {
+    const wd = m[3] || m[4] || '';
+    return `${Number(m[1])}월 ${Number(m[2])}일` + (wd ? ` (${wd})` : '');
+  }
+  if ((m = src.match(reSlash))) {
+    const wd = m[4] || m[5] || '';
+    return `${Number(m[2])}월 ${Number(m[3])}일` + (wd ? ` (${wd})` : '');
+  }
+  if ((m = src.match(/((?:(?:이번|다음)\s*주\s*|매주\s*)?[일월화수목금토]요일|오늘|금일|내일|익일|모레|이번\s*주|다음\s*주|주말)/))) {
+    const w = m[1];
+    if (w === '오늘' || w === '금일') return kakaoDateLabel(0);
+    if (w === '내일' || w === '익일') return kakaoDateLabel(1);
+    if (w === '모레') return kakaoDateLabel(2);
+    return w.replace(/\s+/g, ' ');
+  }
+  return '';
+}
+
+function kakaoFindTime(src) {
+  const reColon = /(?:(오전|오후|아침|점심|저녁|밤|새벽)\s*)?(\d{1,2})\s*:\s*(\d{2})\s*(?:[-~∼–]\s*(?:(오전|오후|아침|점심|저녁|밤|새벽)\s*)?(\d{1,2})\s*:\s*(\d{2}))?/;
+  const reSi = /(?:(오전|오후|아침|점심|저녁|밤|새벽)\s*)?(\d{1,2})\s*시(?!간)(?:\s*(?:(\d{1,2})\s*분|(반)))?\s*(?:[-~∼–]\s*(?:(오전|오후|아침|점심|저녁|밤|새벽)\s*)?(\d{1,2})\s*시(?!간)(?:\s*(?:(\d{1,2})\s*분|(반)))?)?/;
+  const mc = src.match(reColon);
+  const ms = src.match(reSi);
+  if (mc && (!ms || mc.index <= ms.index)) {
+    let out = fmtKakaoTime(mc[1], mc[2], mc[3]);
+    if (mc[5] != null) out += '~' + fmtKakaoTime(mc[4], mc[5], mc[6]);
+    return out;
+  }
+  if (ms) {
+    const min1 = ms[4] === '반' ? 30 : (ms[3] || 0);
+    let out = fmtKakaoTime(ms[1], ms[2], min1);
+    if (ms[6] != null) {
+      const min2 = ms[8] === '반' ? 30 : (ms[7] || 0);
+      out += '~' + fmtKakaoTime(ms[5], ms[6], min2);
+    }
+    return out;
+  }
+  return '';
+}
+
+function extractKakaoWhen(text) {
+  const rows = String(text || '').split('\n').map(l => l.trim()).filter(Boolean)
+    .map(l => ({ l, d: kakaoFindDate(l), t: kakaoFindTime(l) }));
+  const labeledRe = /(일시|날짜|언제|모임일|시간)\s*[:：]?/;
+  const deadlineRe = /(까지|늦으면|마감|신청|변경|회비|정산|납부|연락|문의|설문|투표|댓글)/;
+  let datePart = '';
+  let timePart = '';
+  const both = rows.find(r => r.d && r.t);
+  if (both) {
+    datePart = both.d;
+    timePart = both.t;
+  } else {
+    const dRow = rows.find(r => r.d && labeledRe.test(r.l)) || rows.find(r => r.d && !deadlineRe.test(r.l)) || rows.find(r => r.d);
+    const tRow = rows.find(r => r.t && labeledRe.test(r.l)) || rows.find(r => r.t && !deadlineRe.test(r.l)) || rows.find(r => r.t);
+    if (dRow) datePart = dRow.d;
+    if (tRow) timePart = tRow.t;
+  }
+  let out = '';
+  if (datePart && timePart) out = datePart + ' ' + timePart;
+  else out = datePart || timePart;
+  return out.trim().slice(0, 40);
+}
+
+function extractKakaoPlace(text) {
+  const lines = String(text || '').split('\n').map(l => l.trim()).filter(Boolean);
+  for (const line of lines) {
+    const m = line.match(/(?:^|[\s•·\-–—*:：\[\]\(]) ?(?:모임\s*장소|집합\s*장소|운동\s*장소|장소|위치|구장명|코트)\s*(?:[:：]|(?:는|은)\s+)\s*(.+)$/);
+    if (m) {
+      let v = m[1].trim();
+      v = v.replace(/^[•·\-–—\s]+/, '');
+      const cut = v.search(/[.!?。](\s|$)/);
+      if (cut > 0) v = v.slice(0, cut);
+      v = v.replace(/\s*[\(（\[].*$/, '').trim();
+      v = v.replace(/^[\[\(【]+|[\]\)】]+$/g, '').trim();
+      v = v.replace(/[.,;~!\s]+$/, '').trim();
+      v = v.replace(/(에서요|에서|입니다|이에요|예요|임)$/, '').trim();
+      v = v.replace(/[.,;~!]+$/, '').trim();
+      if (v && v.length <= 40) return v;
+    }
+  }
+  const src = String(text || '');
+  let m;
+  const pc = '[가-힣A-Za-z0-9○]';
+  if ((m = src.match(new RegExp('(' + pc + '{1,12}(?:초등학교|중학교|고등학교|대학교|학교))\\s*(?:제?\\s*\\d{1,2}\\s*층\\s*)?(운동장|체육관|강당)?')))) {
+    const v = (m[1] + (m[2] ? ' ' + m[2] : '')).replace(/\s+/g, ' ').trim();
+    if (v.length <= 40) return v;
+  }
+  if ((m = src.match(new RegExp('(' + pc + '{1,12}(?:체육관|구장|코트|센터|공원|운동장|풋살장|족구장|탁구장|테니스장|배드민턴장|골프장|볼링장|배구장|농구장|수영장|경기장|컨트리클럽|CC|GC))(?:\\s*제?\\s*\\d{1,2}\\s*층)?(?:\\s*[A-Za-z0-9○]{1,3}\\s*호)?')))) {
+    const v = m[1].replace(/\s+/g, ' ').trim();
+    if (v.length <= 40) return v;
+  }
+  if ((m = src.match(/(?:^|\s)(\d{1,2}\s*층)/))) return m[1];
+  return '';
+}
+
+function kakaoSplitTop(str, seps) {
+  const out = [];
+  let cur = '';
+  let depth = 0;
+  for (let i = 0; i < str.length; i++) {
+    const ch = str[i];
+    if ('([（【'.indexOf(ch) !== -1) depth++;
+    else if (')]）】'.indexOf(ch) !== -1) depth = Math.max(0, depth - 1);
+    if (depth === 0 && seps.indexOf(ch) !== -1) { out.push(cur); cur = ''; }
+    else cur += ch;
+  }
+  out.push(cur);
+  return out.map(s => s.trim()).filter(Boolean);
+}
+
+function kakaoIsName(tok) {
+  const s = String(tok || '').trim();
+  if (!s || s.length > 15) return false;
+  if (/[0-9０-９]/.test(s)) return false;
+  if (/[:：]/.test(s)) return false;
+  if (KAKAO_STOPWORDS.has(s)) return false;
+  if (KAKAO_BAD_END.test(s)) return false;
+  if (/^[가-힣]{2,5}$/.test(s)) {
+    if (/[다요죠까냐며]$/.test(s)) return false;
+    if (s.length >= 3 && /[조팀]$/.test(s)) return false;
+    let isSportWord = false;
+    KAKAO_SPORT_WORDS.forEach(([, words]) => { if (words.indexOf(s) !== -1) isSportWord = true; });
+    if (isSportWord) return false;
+    for (const p of KAKAO_PARTICLES) {
+      if (s.length > p.length && s.slice(-p.length) === p) {
+        const stem = s.slice(0, -p.length);
+        if (KAKAO_STOPWORDS.has(stem)) return false;
+        let isSport = false;
+        KAKAO_SPORT_WORDS.forEach(([, words]) => { if (words.indexOf(stem) !== -1) isSport = true; });
+        if (isSport) return false;
+      }
+    }
+    return true;
+  }
+  if (/^[A-Za-z][A-Za-z.\-]{1,14}$/.test(s)) return !/^(vs|ok|okay|none|null|team|time|place|date|parking|fee)$/i.test(s);
+  return false;
+}
+
+function kakaoRoleFromText(text, sport) {
+  const raw = String(text || '').toLowerCase().replace(/\s+/g, ' ').trim();
+  if (!raw) return 'normal';
+  const map = KAKAO_ROLE_WORDS[sport] || {};
+  for (const role of Object.keys(map)) {
+    for (const w of map[role]) {
+      const wl = w.toLowerCase();
+      if (wl.length <= 1) { if (raw === wl) return role; }
+      else if (raw.indexOf(wl) !== -1) return role;
+    }
+  }
+  if (/신규|게스트|초보|용병|new/.test(raw)) return map.new ? 'new' : 'normal';
+  return 'normal';
+}
+
+function kakaoExclusionReason(str) {
+  const m = String(str || '').match(/불참|불가|취소|미정|대기|제외|결석|안\s*됨|안\s*돼|못\s*감|못\s*오|노쇼/);
+  return m ? m[0].replace(/\s+/g, '') : '';
+}
+
+function parseKakaoChunk(chunk, sport) {
+  let s = String(chunk || '').trim();
+  if (!s) return null;
+  const tags = [];
+  s = s.replace(/[\(\[（【]([^\)\]）】]*)[\)\]）】]/g, (m, t) => { tags.push(t); return ' '; });
+  s = s.replace(/\s+/g, ' ').trim();
+  if (!s) return null;
+
+  let namePart = s;
+  let note = '';
+  const dash = s.match(/^(.+?)\s*[-–—:：]\s*(.+)$/);
+  if (dash) { namePart = dash[1]; note = dash[2]; }
+
+  const tokens = namePart.split(' ').filter(Boolean);
+  let name = (tokens.shift() || '').replace(/^@+/, '').replace(/[,，、;；!~*]+$/g, '');
+  if (name.length > 1 && name.slice(-1) === '님') name = name.slice(0, -1);
+  note = (note + ' ' + tokens.join(' ')).trim();
+
+  const allExtra = (tags.join(' ') + ' ' + note).trim();
+  const reason = kakaoExclusionReason(allExtra);
+  name = name.replace(/(불참|취소|미정|대기|제외|불가)$/, '');
+  if (!kakaoIsName(name)) return null;
+  if (reason) return { name, role: 'normal', excluded: true, reason };
+  return { name, role: kakaoRoleFromText(allExtra, sport), excluded: false, reason: '' };
+}
+
+function kakaoStripPrefix(line) {
+  let s = line.trim();
+  s = s.replace(/^\d{1,2}\s*[.)、]\s*/, '');
+  s = s.replace(/^[-•·*▪◦▶►>]+\s*/, '');
+  s = s.replace(/^@+\s*/, '');
+  return s.trim();
+}
+
+function kakaoIsInfoLine(line) {
+  return KAKAO_INFO_RE.test(line);
+}
+
+function extractKakaoPeople(lines, sport) {
+  const players = [];
+  const excluded = [];
+  const seenP = new Set();
+  const seenE = new Set();
+  const addP = (name, role) => {
+    if (!name || seenP.has(name)) return;
+    seenP.add(name);
+    players.push({ name, role: role || 'normal' });
+  };
+  const addE = (name, reason) => {
+    if (!name || seenP.has(name) || seenE.has(name)) return;
+    seenE.add(name);
+    excluded.push({ name, reason: reason || '제외' });
+  };
+  const parseNamesFrom = (rest, structured, target) => {
+    const chunks = kakaoSplitTop(rest, ',，、/|;；\t');
+    chunks.forEach(ch => {
+      const groupLabel = ch.match(/^(.+?(?:조|팀|그룹|반))\s*[:：]\s*(.+)$/);
+      if (groupLabel) { parseNamesFrom(groupLabel[2], true, target); return; }
+      if (!structured && /\s/.test(ch)) {
+        const hasTag = /[\(\[（【]/.test(ch);
+        const toks = ch.split(/\s+/).filter(Boolean);
+        if (!hasTag && toks.length >= 2 && toks.every(t => kakaoIsName(t))) {
+          toks.forEach(t => (target === 'exclude' ? addE(t, '불참') : addP(t, 'normal')));
+          return;
+        }
+        if (!hasTag && toks.length > 2) return;
+      }
+      const res = parseKakaoChunk(ch, sport);
+      if (!res) return;
+      if (target === 'exclude' || res.excluded) addE(res.name, res.reason || (target === 'exclude' ? '불참' : '제외'));
+      else addP(res.name, res.role);
+    });
+  };
+
+  let excludeMode = false;
+  lines.forEach(rawLine => {
+    const line = String(rawLine || '').trim();
+    if (!line) { excludeMode = false; return; }
+    if (/^[=\-_~*·•\s]{2,}$/.test(line)) { excludeMode = false; return; }
+    if (/^(?:※|\/\/|#)/.test(line)) return;
+
+    const exm = line.match(/^(?:[^\w가-힣]+\s*)?(?:불참|불참자|불참\s*명단|참석\s*불가|못\s*오시는\s*분|못\s*오는\s*분|제외|제외자|미참석|결석)\s*(?:[\(（][^\)）]*[\)）])?\s*[:：]?\s*(.*)$/);
+    if (exm && !/^(?:없음|없습니다|없어요)/.test((exm[1] || '').trim())) {
+      const rest = (exm[1] || '').trim();
+      excludeMode = !rest;
+      if (rest) parseNamesFrom(rest, true, 'exclude');
+      return;
+    }
+
+    const attm = line.match(/^(?:[^\w가-힣]+\s*)?(?:참석자|참석|참가자|참가|출석자|출석|참여자|참여|명단|모임원|인원|확정)\s*(?:[\(（][^\)）]*[\)）])?\s*[:：]\s*(.*)$/);
+    if (attm) {
+      excludeMode = false;
+      const rest = (attm[1] || '').trim();
+      if (rest) parseNamesFrom(rest, true, 'include');
+      return;
+    }
+
+    const structured = /^\s*(?:\d{1,2}\s*[.)、]|[-•·*▪◦▶►>]|@|[①-⑳])/.test(line);
+    if (!structured) {
+      if (kakaoIsInfoLine(line)) return;
+      parseNamesFrom(line, false, excludeMode ? 'exclude' : 'include');
+      return;
+    }
+    const body = kakaoStripPrefix(line);
+    if (!body) return;
+    parseNamesFrom(body, true, excludeMode ? 'exclude' : 'include');
+  });
+
+  return { players, excluded };
+}
+
+function parseKakaoNotice(rawText) {
+  const text = kakaoPreprocess(rawText);
+  const lines = text.split('\n');
+  const sport = detectKakaoSport(text);
+  const when = extractKakaoWhen(text);
+  const place = extractKakaoPlace(text);
+  const people = extractKakaoPeople(lines, sport || 'jokgu');
+  return { sport, when, place, players: people.players, excluded: people.excluded };
+}
+
+const KAKAO_SAMPLE_NOTICE = [
+  '[이번 주 족구 모임 공지]',
+  '일시: 12월 26일 (토) 오후 4시~6시',
+  '장소: 별빛체육관',
+  '회비: 5,000원 (현장 납부)',
+  '주차: 건물 지하 주차장',
+  '',
+  '참석 명단 (8명)',
+  '1. 민수 (공격)',
+  '2. 지훈 (토스)',
+  '3. 서연 (수비)',
+  '4. 현우 (수비)',
+  '5. 도윤',
+  '6. 하은',
+  '7. 준서 (신규)',
+  '8. 수빈',
+  '불참: 태윤, 유진'
+].join('\n');
+/* ==== KAKAO_PARSER_END ==== */
+
+let kakaoDraft = null;
+
+function kakaoAnalyze(text) {
+  const src = String(text || '').trim();
+  if (!src) { showToast('카톡 공지를 먼저 붙여넣어 주세요'); return; }
+  const parsed = parseKakaoNotice(src);
+  kakaoDraft = {
+    sport: parsed.sport || currentSport,
+    when: parsed.when || '',
+    place: parsed.place || '',
+    players: parsed.players.map(p => ({ name: p.name, role: p.role })),
+    excluded: parsed.excluded.map(e => ({ name: e.name, reason: e.reason }))
+  };
+  renderKakaoDraft();
+  const el = document.getElementById('kakaoDraft');
+  el.classList.add('show');
+  if (!parsed.players.length) showToast('참가 인원을 못 찾았어요 · 직접 추가해 주세요');
+  else showToast(`${parsed.players.length}명을 읽었어요`);
+  try { el.scrollIntoView({ block: 'start' }); } catch {}
+}
+
+function renderKakaoDraft() {
+  if (!kakaoDraft) return;
+  const d = kakaoDraft;
+  const sportEl = document.getElementById('draftSports');
+  sportEl.innerHTML = SPORTS.map(s =>
+    `<button type="button" class="draft-chip${s.id === d.sport ? ' active' : ''}" data-sport="${s.id}">${s.emoji} ${escapeHtml(s.name)}</button>`
+  ).join('');
+  sportEl.querySelectorAll('.draft-chip').forEach(b => b.addEventListener('click', () => {
+    d.sport = b.dataset.sport;
+    const sp = getSportById(d.sport);
+    d.players.forEach(p => { if (!sp.roles.some(r => r[0] === p.role)) p.role = 'normal'; });
+    renderKakaoDraft();
+  }));
+
+  const whenEl = document.getElementById('draftWhen');
+  if (document.activeElement !== whenEl) whenEl.value = d.when || '';
+  const placeEl = document.getElementById('draftPlace');
+  if (document.activeElement !== placeEl) placeEl.value = d.place || '';
+  document.getElementById('draftCount').textContent = d.players.length + '명';
+
+  const target = getSportById(d.sport);
+  const roleLabel = r => {
+    if (r === 'new') return target.roles.some(x => x[0] === 'new') ? '신규' : '';
+    if (r === 'normal') return '';
+    const f = target.roles.find(x => x[0] === r);
+    return f ? f[1] : '';
+  };
+  const pEl = document.getElementById('draftPlayers');
+  pEl.innerHTML = d.players.map((p, i) => {
+    const rl = roleLabel(p.role);
+    return `<span class="draft-chip">${escapeHtml(p.name)}${rl ? `<span class="chip-role">${escapeHtml(rl)}</span>` : ''}<button type="button" class="chip-x" data-idx="${i}" aria-label="${escapeHtml(p.name)} 빼기">×</button></span>`;
+  }).join('');
+  pEl.querySelectorAll('.chip-x').forEach(b => b.addEventListener('click', () => {
+    d.players.splice(Number(b.dataset.idx), 1);
+    renderKakaoDraft();
+  }));
+
+  const exRow = document.getElementById('draftExcludedRow');
+  const exEl = document.getElementById('draftExcluded');
+  if (d.excluded.length) {
+    exRow.style.display = '';
+    exEl.innerHTML = d.excluded.map(e =>
+      `<span class="draft-chip muted">${escapeHtml(e.name)}${e.reason && e.reason !== '제외' ? ` (${escapeHtml(e.reason)})` : ''}</span>`
+    ).join('');
+  } else {
+    exRow.style.display = 'none';
+    exEl.innerHTML = '';
+  }
+  document.getElementById('draftApplyBtn').textContent = '⚡ 이대로 초기 팀 배치하기';
+}
+
+function kakaoDraftAdd() {
+  const inp = document.getElementById('draftAddName');
+  const raw = inp.value.trim();
+  if (!raw || !kakaoDraft) return;
+  const res = parseKakaoChunk(raw, kakaoDraft.sport);
+  if (!res || !kakaoIsName(res.name) || res.excluded) { showToast('이름을 다시 확인해 주세요'); return; }
+  if (kakaoDraft.players.some(p => p.name === res.name)) { showToast('이미 명단에 있어요'); return; }
+  kakaoDraft.players.push({ name: res.name, role: res.role });
+  inp.value = '';
+  renderKakaoDraft();
+  showToast(`${res.name} 님을 추가했어요`);
+}
+
+function applyKakaoDraft() {
+  const d = kakaoDraft;
+  if (!d) return;
+  const target = getSportById(d.sport);
+  const validRole = r => (target.roles.some(x => x[0] === r) ? r : 'normal');
+  const cleanPlayers = d.players.filter(p => p && p.name).map(p => ({ name: p.name, role: validRole(p.role) }));
+  if (!cleanPlayers.length) { showToast('참가 인원이 없어요 · 이름을 추가해 주세요'); return; }
+  if (loadedFromHash) loadedFromHash = false;
+  if (currentSport !== target.id) {
+    currentSport = target.id;
+    state = loadSport(target.id);
+    selectedSwap = null;
+    rememberSport(target.id);
+  }
+  const replace = document.getElementById('draftReplace').checked;
+  state.when = (d.when || '').trim().slice(0, 40);
+  state.place = (d.place || '').trim().slice(0, 40);
+  if (replace) {
+    state.players = cleanPlayers.map(p => ({ id: newId(), name: p.name, present: true, role: p.role }));
+  } else {
+    const excludedNames = (d.excluded || []).map(e => e.name);
+    state.players.forEach(p => { if (excludedNames.indexOf(p.name) !== -1) p.present = false; });
+    cleanPlayers.forEach(cp => {
+      const found = state.players.find(p => p.name === cp.name);
+      if (found) {
+        found.present = true;
+        if (cp.role !== 'normal') found.role = cp.role;
+      } else {
+        state.players.push({ id: newId(), name: cp.name, present: true, role: cp.role });
+      }
+    });
+  }
+  state.config.teamCount = null;
+  state.scores = {};
+  generateTeams(true);
+  persistAll();
+  renderAll();
+  switchTab('teams');
+  scrollActiveSportTab();
+  showToast(`${target.name} ${cleanPlayers.length}명으로 초기 팀 배치 완료!`);
+}
+
+/* ------------------------------------------------------------------ */
+/* 결과 이미지 (PNG)                                                   */
+/* ------------------------------------------------------------------ */
+const CARD_TEAM_COLORS = ['#0F766E', '#B45309', '#1D4ED8', '#7E22CE', '#BE123C', '#0369A1', '#475569', '#A21CAF'];
+const CARD_POS_STYLE = {
+  atk: ['#FEE2E2', '#991B1B'],
+  tos: ['#DBEAFE', '#1E40AF'],
+  def: ['#DCFCE7', '#166534'],
+  sub: ['#F3E8FF', '#6B21A8']
+};
+
+function roundRectPath(ctx, x, y, w, h, r) {
+  const rad = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + rad, y);
+  ctx.lineTo(x + w - rad, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+  ctx.lineTo(x + w, y + h - rad);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+  ctx.lineTo(x + rad, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+  ctx.lineTo(x, y + rad);
+  ctx.quadraticCurveTo(x, y, x + rad, y);
+  ctx.closePath();
+}
+
+function fitCanvasText(ctx, text, maxWidth) {
+  let t = String(text || '');
+  if (ctx.measureText(t).width <= maxWidth) return t;
+  while (t.length > 1 && ctx.measureText(t + '…').width > maxWidth) t = t.slice(0, -1);
+  return t + '…';
+}
+
+function renderResultCanvas() {
+  const sport = getSport();
+  const scale = 2;
+  const W = 720;
+  const padX = 28;
+  const activeCount = state.players.filter(p => p.present).length;
+  const slots = getSlots(sport, state.config.teamSize, state.customPositions);
+  const unit = sport.groupMode ? '조' : '팀';
+  const teamBlocks = state.teams.map((slotIds, tIdx) => {
+    const members = [];
+    slotIds.forEach((id, sIdx) => {
+      const p = id ? getPlayer(id) : null;
+      if (!p || !p.present) return;
+      const pos = slots[sIdx] || { label: '', cls: 'sub' };
+      members.push({ name: p.name + (p.role === 'new' ? ' (신규)' : ''), pos: pos.label, cls: pos.cls });
+    });
+    return { name: teamDisplayName(tIdx), members, idx: tIdx };
+  });
+
+  const headerH = 168;
+  const teamHeadH = 56;
+  const rowH = 46;
+  const blockGap = 18;
+  const bodyTop = headerH + 22;
+  const blockW = W - padX * 2;
+  const measure = [];
+  let y = bodyTop;
+  teamBlocks.forEach(b => {
+    const cols = b.members.length >= 4 ? 2 : 1;
+    const rows = Math.max(1, Math.ceil(b.members.length / cols));
+    const h = teamHeadH + rows * rowH + 14;
+    measure.push({ cols, rows, h, y });
+    y += h + blockGap;
+  });
+  const footerH = 54;
+  const H = Math.max(360, y - blockGap + footerH + 10);
+
+  const canvas = document.createElement('canvas');
+  canvas.width = W * scale;
+  canvas.height = H * scale;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return canvas;
+  ctx.scale(scale, scale);
+
+  /* 배경 */
+  ctx.fillStyle = '#F1F5F2';
+  ctx.fillRect(0, 0, W, H);
+
+  /* 헤더 */
+  const grad = ctx.createLinearGradient(0, 0, W, headerH);
+  grad.addColorStop(0, '#115E3B');
+  grad.addColorStop(1, '#0A3D26');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, headerH);
+  ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(W / 2, 0);
+  ctx.lineTo(W / 2, headerH);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(W / 2, headerH / 2, 46, 0, Math.PI * 2);
+  ctx.stroke();
+
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = 'rgba(255,255,255,0.86)';
+  ctx.font = '700 19px "Pretendard", -apple-system, sans-serif';
+  ctx.fillText('만능 팀 짜기', padX, 42);
+
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '800 42px "Do Hyeon", "Pretendard", sans-serif';
+  const title = `${sport.name} ${sport.groupMode ? '조 편성' : '팀 편성'}`;
+  ctx.fillText(fitCanvasText(ctx, title, blockW - 96), padX, 98);
+
+  ctx.font = '54px "Apple Color Emoji", "Noto Color Emoji", sans-serif';
+  ctx.textAlign = 'right';
+  ctx.fillText(sport.emoji, W - padX, 96);
+  ctx.textAlign = 'left';
+
+  ctx.font = '600 20px "Pretendard", -apple-system, sans-serif';
+  ctx.fillStyle = 'rgba(255,255,255,0.94)';
+  const whenTxt = state.when || formatToday();
+  const subTxt = whenTxt + (state.place ? '  ·  ' + state.place : '');
+  ctx.fillText(fitCanvasText(ctx, subTxt, blockW - 120), padX, 134);
+  ctx.textAlign = 'right';
+  ctx.fillText(`${activeCount}명 · ${teamBlocks.length}${unit}`, W - padX, 134);
+  ctx.textAlign = 'left';
+
+  /* 팀 카드 */
+  teamBlocks.forEach((b, bi) => {
+    const m = measure[bi];
+    const bx = padX;
+    const by = m.y;
+    const bw = blockW;
+    const bh = m.h;
+    const color = CARD_TEAM_COLORS[b.idx % CARD_TEAM_COLORS.length];
+
+    ctx.save();
+    ctx.shadowColor = 'rgba(17,29,22,0.10)';
+    ctx.shadowBlur = 12;
+    ctx.shadowOffsetY = 4;
+    ctx.fillStyle = '#FFFFFF';
+    roundRectPath(ctx, bx, by, bw, bh, 18);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+    roundRectPath(ctx, bx, by, bw, bh, 18);
+    ctx.clip();
+    ctx.fillStyle = color;
+    ctx.fillRect(bx, by, bw, teamHeadH);
+    ctx.restore();
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '800 26px "Pretendard", -apple-system, sans-serif';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(fitCanvasText(ctx, b.name, bw - 140), bx + 20, by + teamHeadH / 2 + 1);
+    ctx.font = '700 20px "Pretendard", -apple-system, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText(`${b.members.length}명`, bx + bw - 20, by + teamHeadH / 2 + 1);
+    ctx.textAlign = 'left';
+
+    const gapX = 12;
+    const colW = m.cols === 2 ? (bw - gapX * 2 - 8) / 2 : bw - gapX * 2;
+    if (!b.members.length) {
+      ctx.fillStyle = '#7A8B80';
+      ctx.font = '600 20px "Pretendard", -apple-system, sans-serif';
+      ctx.fillText('비어 있음', bx + 20, by + teamHeadH + 30);
+    }
+    b.members.forEach((mem, i) => {
+      const col = i % m.cols;
+      const row = Math.floor(i / m.cols);
+      const rx = bx + gapX + col * (colW + gapX);
+      const ry = by + teamHeadH + 8 + row * rowH;
+      if (mem.pos) {
+        const st = CARD_POS_STYLE[mem.cls] || CARD_POS_STYLE.sub;
+        ctx.font = '800 16px "Pretendard", -apple-system, sans-serif';
+        const pillW = Math.max(62, Math.min(112, ctx.measureText(mem.pos).width + 22));
+        ctx.fillStyle = st[0];
+        roundRectPath(ctx, rx, ry + 8, pillW, 30, 9);
+        ctx.fill();
+        ctx.fillStyle = st[1];
+        ctx.textAlign = 'center';
+        ctx.fillText(fitCanvasText(ctx, mem.pos, pillW - 12), rx + pillW / 2, ry + 23);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#111D16';
+        ctx.font = '700 22px "Pretendard", -apple-system, sans-serif';
+        ctx.fillText(fitCanvasText(ctx, mem.name, colW - pillW - 12), rx + pillW + 10, ry + 23);
+      } else {
+        ctx.fillStyle = '#111D16';
+        ctx.font = '700 22px "Pretendard", -apple-system, sans-serif';
+        ctx.fillText(fitCanvasText(ctx, mem.name, colW), rx + 4, ry + 23);
+      }
+    });
+  });
+
+  ctx.textBaseline = 'middle';
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#7A8B80';
+  ctx.font = '600 15px "Pretendard", -apple-system, sans-serif';
+  ctx.fillText('만능 팀 짜기 · 카톡 공지 한 줄로 팀 편성 끝', W / 2, H - footerH / 2 - 2);
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
+  return canvas;
+}
+
+function openResultImage() {
+  if (!state.teams || !state.teams.length) { showToast('먼저 팀을 짜 주세요'); return; }
+  for (let t = 0; t < state.teams.length; t++) {
+    if (state.teams[t].some(id => id && getPlayer(id) && getPlayer(id).present)) break;
+    if (t === state.teams.length - 1) { showToast('출석한 인원이 없어요'); return; }
+  }
+  const canvas = renderResultCanvas();
+  let url = '';
+  try { url = canvas.toDataURL('image/png'); } catch {}
+  if (!url || url.length < 100) { showToast('이미지를 만들지 못했어요'); return; }
+  document.getElementById('resultImg').src = url;
+  const a = document.getElementById('pngDownload');
+  a.href = url;
+  a.setAttribute('download', `team-result-${currentSport}.png`);
+  document.getElementById('imgModal').classList.add('show');
+}
+
+function closeResultImage() {
+  document.getElementById('imgModal').classList.remove('show');
 }
 
 /* ------------------------------------------------------------------ */
@@ -2309,6 +3299,51 @@ document.getElementById('saveLocalBtn').addEventListener('click', () => {
   showToast('현재 편성을 내 기기에 저장했어요!');
 });
 
+/* 카톡 공지 불러오기 */
+document.getElementById('kakaoParseBtn').addEventListener('click', () => {
+  kakaoAnalyze(document.getElementById('kakaoInput').value);
+});
+document.getElementById('kakaoSampleBtn').addEventListener('click', () => {
+  document.getElementById('kakaoInput').value = KAKAO_SAMPLE_NOTICE;
+  kakaoAnalyze(KAKAO_SAMPLE_NOTICE);
+});
+document.getElementById('kakaoImageToggle').addEventListener('click', () => {
+  document.getElementById('kakaoImageBox').classList.toggle('show');
+});
+document.getElementById('captureInput').addEventListener('change', e => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const fr = new FileReader();
+  fr.onload = () => {
+    document.getElementById('captureImg').src = String(fr.result || '');
+    document.getElementById('capturePreview').classList.add('show');
+  };
+  fr.readAsDataURL(file);
+});
+document.getElementById('captureCloseBtn').addEventListener('click', () => {
+  document.getElementById('capturePreview').classList.remove('show');
+  document.getElementById('captureImg').removeAttribute('src');
+  document.getElementById('captureInput').value = '';
+});
+document.getElementById('draftWhen').addEventListener('input', e => {
+  if (kakaoDraft) kakaoDraft.when = e.target.value.trim();
+});
+document.getElementById('draftPlace').addEventListener('input', e => {
+  if (kakaoDraft) kakaoDraft.place = e.target.value.trim();
+});
+document.getElementById('draftAddBtn').addEventListener('click', kakaoDraftAdd);
+document.getElementById('draftAddName').addEventListener('keydown', e => {
+  if (e.key === 'Enter') kakaoDraftAdd();
+});
+document.getElementById('draftApplyBtn').addEventListener('click', applyKakaoDraft);
+
+/* 결과 이미지 */
+document.getElementById('pngShareBtn').addEventListener('click', openResultImage);
+document.getElementById('imgModalClose').addEventListener('click', closeResultImage);
+document.getElementById('imgModal').addEventListener('click', e => {
+  if (e.target && e.target.id === 'imgModal') closeResultImage();
+});
+
 /* ------------------------------------------------------------------ */
 /* 향후 점수판 연동용 내보내기 API                                       */
 /* ------------------------------------------------------------------ */
@@ -2323,6 +3358,8 @@ window.TeamMaker = {
       groupMode: !!sport.groupMode,
       config: clone(state.config),
       memo: state.memo || '',
+      when: state.when || '',
+      place: state.place || '',
       teams: state.teams.map((ids, tIdx) => ({
         name: teamDisplayName(tIdx),
         members: ids.filter(Boolean).map(id => {
